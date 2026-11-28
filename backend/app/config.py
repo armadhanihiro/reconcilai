@@ -1,0 +1,32 @@
+from pathlib import Path
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+BASE_DIR = Path(__file__).resolve().parents[1]
+DATA_DIR = BASE_DIR / "data"
+
+
+class Settings(BaseSettings):
+    app_name: str = "ReconcilAI"
+    app_version: str = "0.1.0"
+    environment: str = "development"
+    database_url: str = f"sqlite+aiosqlite:///{(DATA_DIR / 'reconcilai.db').as_posix()}"
+    gemini_api_key: str = ""
+    gemini_model: str = ""
+    worker_interval_seconds: float = 0.5
+    job_lease_seconds: int = 30
+    agent_max_steps: int = 20
+    agent_max_recovery_actions: int = 5
+    agent_timeout_seconds: int = 120
+
+    cors_origins: list[str] = [
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+    ]
+
+    model_config = SettingsConfigDict(
+        env_file=BASE_DIR / ".env", env_file_encoding="utf-8", extra="ignore"
+    )
+
+
+settings = Settings()
