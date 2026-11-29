@@ -3,9 +3,9 @@
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
 from enum import Enum
-from typing import Any
+from typing import Annotated, Any
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_validator
 
 
 class ToolCategory(str, Enum):
@@ -52,6 +52,42 @@ class LogArguments(ToolArguments):
     """Bounded audit log inspection arguments."""
 
     limit: int = Field(default=30, ge=1, le=100)
+
+
+JobIdentifier = Annotated[
+    str,
+    StringConstraints(
+        min_length=36,
+        max_length=36,
+        pattern=(
+            r"^[0-9a-fA-F]{8}-"
+            r"[0-9a-fA-F]{4}-"
+            r"[0-9a-fA-F]{4}-"
+            r"[0-9a-fA-F]{4}-"
+            r"[0-9a-fA-F]{12}$"
+        ),
+    ),
+]
+
+
+class RecoveryArguments(ToolArguments):
+    """Bounded recovery request with an explicit justification."""
+
+    reason: str = Field(min_length=10, max_length=500)
+
+
+class BatchJobArguments(RecoveryArguments):
+    """Explicit, bounded list of recovery targets."""
+
+    job_ids: list[JobIdentifier] = Field(min_length=1, max_length=100)
+
+    @field_validator("job_ids")
+    @classmethod
+    def reject_duplicate_ids(cls, value: list[str]) -> list[str]:
+        if len(value) != len(set(value)):
+            raise ValueError("Duplicate job IDs are not allowed")
+
+        return value
 
 
 @dataclass(frozen=True, slots=True)

@@ -5,6 +5,8 @@ from typing import Any
 
 from pydantic import ValidationError
 
+from app.database.audit import record_event
+from app.safety.policy import ALLOWED_RECOVERY_ACTIONS, PolicyViolation
 from app.tools.contracts import ToolCategory, ToolContext, ToolDefinition, ToolResult
 
 logger = logging.getLogger(__name__)
@@ -62,14 +64,15 @@ class ToolRegistry:
             )
 
         # Fail closed until the deterministic policy gate exists.
-        if definition.category != ToolCategory.INSPECTION:
+        if definition.category != ToolCategory.INSPECTION and not (
+            definition.category == ToolCategory.RECOVERY
+            and name in ALLOWED_RECOVERY_ACTIONS
+        ):
             return ToolResult(
                 tool=name,
                 success=False,
                 error_code="POLICY_REQUIRED",
-                message=(
-                    "Non-inspection tools require a deterministic authorization policy"
-                ),
+                message="Tool has no approved execution policy",
             )
 
         try:
@@ -85,6 +88,25 @@ class ToolRegistry:
         try:
             data = await definition.handler(validated, context)
             return ToolResult(tool=name, success=True, data=data)
+
+        except PolicyViolation as exc:
+            try:
+                await record_event(
+                    "recovery_rejected",
+                    {
+                        "action": name,
+                        "incident_id": context.incident_id,
+                        "error_code": exc.code,
+                        "message": str(exc),
+                    },
+                    run_id=context.run_id,
+                )
+            except Exception:
+                logger.exception("Unable to persist policy rejection")
+
+            return ToolResult(
+                tool=name, success=False, error_code=exc.code, message=str(exc)
+            )
 
         except Exception:
             logger.exception("Tool execution failed: %s", name)
