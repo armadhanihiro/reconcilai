@@ -7,8 +7,8 @@ from dataclasses import dataclass
 from typing import TypeVar
 
 logger = logging.getLogger(__name__)
-
 T = TypeVar("T")
+TelemetryCallback = Callable[[str, dict], Awaitable[None]]
 
 RETRYABLE_STATUS_CODES = frozenset({429, 500, 502, 503, 504})
 
@@ -47,7 +47,10 @@ class RetryPolicy:
 
 
 async def execute_with_retry(
-    operation: Callable[[], Awaitable[T]], policy: RetryPolicy
+    operation: Callable[[], Awaitable[T]],
+    policy: RetryPolicy,
+    *,
+    on_event: TelemetryCallback | None = None,
 ) -> T:
     """Retry transient generation failures, never tool mutations."""
     for attempt in range(policy.max_retries + 1):
@@ -64,7 +67,6 @@ async def execute_with_retry(
                 raise
 
             delay = policy.delay_for(attempt)
-
             logger.warning(
                 "Transient provider failure: %s; retry %d/%d in %.2fs",
                 type(exc).__name__,
@@ -72,6 +74,17 @@ async def execute_with_retry(
                 policy.max_retries,
                 delay,
             )
+
+            if on_event is not None:
+                await on_event(
+                    "provider_retry",
+                    {
+                        "retry_number": attempt + 1,
+                        "max_retries": policy.max_retries,
+                        "error_type": type(exc).__name__,
+                        "delay_seconds": delay,
+                    },
+                )
 
             await asyncio.sleep(delay)
 

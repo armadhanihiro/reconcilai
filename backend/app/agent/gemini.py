@@ -16,7 +16,7 @@ from app.agent.contracts import (
 from app.agent.fallback import ModelRouter
 from app.agent.prompts import SYSTEM_PROMPT
 from app.agent.provider import AgentProvider
-from app.agent.retry import RetryPolicy
+from app.agent.retry import RetryPolicy, TelemetryCallback
 from app.config import settings
 from app.tools.contracts import ToolResult
 from app.tools.registry import ToolRegistry
@@ -25,7 +25,9 @@ from app.tools.registry import ToolRegistry
 class GeminiProvider(AgentProvider):
     """Maintain one Gemini conversation per agent run."""
 
-    def __init__(self, registry: ToolRegistry) -> None:
+    def __init__(
+        self, registry: ToolRegistry, on_event: TelemetryCallback | None = None
+    ) -> None:
         if not settings.gemini_api_key:
             raise AgentProviderError("GEMINI_API_KEY is not configured")
 
@@ -66,23 +68,8 @@ class GeminiProvider(AgentProvider):
                 max_retries=settings.gemini_max_retries,
                 base_delay_seconds=(settings.gemini_retry_base_delay_seconds),
             ),
+            on_event=on_event,
         )
-
-        @property
-        def active_model(self) -> str:
-            return self._model_router.active_model
-
-        @property
-        def fallback_used(self) -> bool:
-            return self._model_router.fallback_used
-
-        async def _request_generation(self, model: str):
-            return await asyncio.wait_for(
-                self._client.aio.models.generate_content(
-                    model=model, contents=self._history, config=self._config
-                ),
-                timeout=settings.gemini_request_timeout_seconds,
-            )
 
     async def start(self, message: str) -> AgentDecision:
         """Start a fresh model conversation."""

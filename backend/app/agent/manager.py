@@ -14,6 +14,7 @@ from app.agent.repository import (
     get_agent_run,
 )
 from app.agent.runtime import ExecutionOutcome, ExecutionStats, TerminationReason
+from app.database.audit import record_event
 from app.tools.contracts import ToolContext
 from app.tools.factory import create_agent_registry
 
@@ -25,8 +26,18 @@ EngineFactory = Callable[[ToolContext], AutonomousAgentEngine]
 def build_engine(context: ToolContext) -> AutonomousAgentEngine:
     """Construct an isolated agent engine for one run."""
     registry = create_agent_registry()
-    provider = GeminiProvider(registry)
 
+    async def on_provider_event(event_type: str, payload: dict) -> None:
+        await record_event(
+            event_type=event_type,
+            payload={
+                **payload,
+                "incident_id": context.incident_id,
+            },
+            run_id=context.run_id,
+        )
+
+    provider = GeminiProvider(registry, on_event=on_provider_event)
     return AutonomousAgentEngine(provider=provider, registry=registry, context=context)
 
 

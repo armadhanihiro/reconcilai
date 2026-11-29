@@ -42,6 +42,8 @@ async def get_run_monitoring(run_id: str) -> dict | None:
             "model": None,
             "fallback_used": False,
             "provider_retries": 0,
+            "last_provider_retry": None,
+            "fallback_event": None,
             "estimated_cost_usd": None,
             "termination_reason": None,
             "verified_success": False,
@@ -107,6 +109,21 @@ async def get_run_monitoring(run_id: str) -> dict | None:
 
             elif event.event_type == "provider_retry":
                 monitoring["provider_retries"] += 1
+                monitoring["phase"] = "provider_retry"
+                monitoring["last_provider_retry"] = {
+                    **payload,
+                    "timestamp": event.timestamp,
+                }
+                monitoring["model"] = payload.get("model", monitoring["model"])
+
+            elif event.event_type == "provider_fallback":
+                monitoring["phase"] = "provider_fallback"
+                monitoring["fallback_used"] = True
+                monitoring["fallback_event"] = {
+                    **payload,
+                    "timestamp": event.timestamp,
+                }
+                monitoring["model"] = payload.get("to_model")
 
             elif event.event_type == "agent_execution_finished":
                 monitoring["phase"] = "finalizing"
