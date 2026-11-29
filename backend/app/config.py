@@ -16,6 +16,9 @@ class Settings(BaseSettings):
     gemini_request_timeout_seconds: float = 30.0
     gemini_temperature: float = 0.1
     gemini_max_output_tokens: int = 8192
+    gemini_fallback_model: str = "gemini-3.1-flash-lite"
+    gemini_max_retries: int = 2
+    gemini_retry_base_delay_seconds: float = 1.0
     worker_interval_seconds: float = 0.5
     job_lease_seconds: int = 30
     agent_max_steps: int = 20

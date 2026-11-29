@@ -13,8 +13,10 @@ from app.agent.contracts import (
     AgentToolCall,
     TokenUsage,
 )
+from app.agent.fallback import ModelRouter
 from app.agent.prompts import SYSTEM_PROMPT
 from app.agent.provider import AgentProvider
+from app.agent.retry import RetryPolicy
 from app.config import settings
 from app.tools.contracts import ToolResult
 from app.tools.registry import ToolRegistry
@@ -56,6 +58,31 @@ class GeminiProvider(AgentProvider):
                 function_calling_config=(types.FunctionCallingConfig(mode="AUTO"))
             ),
         )
+
+        self._model_router = ModelRouter(
+            primary_model=settings.gemini_model,
+            fallback_model=settings.gemini_fallback_model,
+            retry_policy=RetryPolicy(
+                max_retries=settings.gemini_max_retries,
+                base_delay_seconds=(settings.gemini_retry_base_delay_seconds),
+            ),
+        )
+
+        @property
+        def active_model(self) -> str:
+            return self._model_router.active_model
+
+        @property
+        def fallback_used(self) -> bool:
+            return self._model_router.fallback_used
+
+        async def _request_generation(self, model: str):
+            return await asyncio.wait_for(
+                self._client.aio.models.generate_content(
+                    model=model, contents=self._history, config=self._config
+                ),
+                timeout=settings.gemini_request_timeout_seconds,
+            )
 
     async def start(self, message: str) -> AgentDecision:
         """Start a fresh model conversation."""
@@ -102,17 +129,26 @@ class GeminiProvider(AgentProvider):
 
         return await self._generate()
 
+    @property
+    def active_model(self) -> str:
+        return self._model_router.active_model
+
+    @property
+    def fallback_used(self) -> bool:
+        return self._model_router.fallback_used
+
+    async def _request_generation(self, model: str) -> types.GenerateContentResponse:
+        return await asyncio.wait_for(
+            self._client.aio.models.generate_content(
+                model=model, contents=self._history, config=self._config
+            ),
+            timeout=settings.gemini_request_timeout_seconds,
+        )
+
     async def _generate(self) -> AgentDecision:
         """Generate one bounded model decision."""
         try:
-            response = await asyncio.wait_for(
-                self._client.aio.models.generate_content(
-                    model=settings.gemini_model,
-                    contents=self._history,
-                    config=self._config,
-                ),
-                timeout=settings.gemini_request_timeout_seconds,
-            )
+            response = await self._model_router.generate(self._request_generation)
 
         except TimeoutError as exc:
             raise AgentProviderTimeout("Gemini request exceeded its deadline") from exc
