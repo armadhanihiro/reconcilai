@@ -13,6 +13,9 @@ class Settings(BaseSettings):
     database_url: str = f"sqlite+aiosqlite:///{(DATA_DIR / 'reconcilai.db').as_posix()}"
     gemini_api_key: str = ""
     gemini_model: str = ""
+    gemini_request_timeout_seconds: float = 30.0
+    gemini_temperature: float = 0.1
+    gemini_max_output_tokens: int = 8192
     worker_interval_seconds: float = 0.5
     job_lease_seconds: int = 30
     agent_max_steps: int = 20
