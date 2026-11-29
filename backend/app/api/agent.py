@@ -6,6 +6,7 @@ from fastapi import APIRouter, HTTPException, Query
 from pydantic import BaseModel, ConfigDict, Field
 
 from app.agent.manager import agent_manager
+from app.agent.monitoring import get_run_monitoring
 from app.agent.repository import (
     AgentRunConflictError,
     IncidentNotFoundError,
@@ -109,3 +110,14 @@ async def stop_run(run_id: str):
 
     except AgentRunConflictError as exc:
         raise HTTPException(status_code=409, detail=str(exc)) from exc
+
+
+@router.get("/runs/{run_id}/monitoring")
+async def get_monitoring(run_id: str):
+    """Retrieve persistent execution monitoring."""
+    monitoring = await get_run_monitoring(run_id)
+
+    if monitoring is None:
+        raise HTTPException(status_code=404, detail="Agent run not found")
+
+    return monitoring

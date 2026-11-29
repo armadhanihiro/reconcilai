@@ -21,7 +21,9 @@ from app.agent.runtime import (
     TerminationReason,
 )
 from app.config import settings
-from app.database.audit import record_event
+from app.database.audit import append_event, record_event
+from app.database.models import AgentRun
+from app.database.session import transaction
 from app.tools.contracts import ToolCategory, ToolContext
 from app.tools.registry import ToolRegistry
 
@@ -80,12 +82,19 @@ class AutonomousAgentEngine:
         stats.thinking_tokens += usage.thinking_tokens
         stats.total_tokens += usage.total_tokens
 
+        model = getattr(self.provider, "active_model", None)
+
+        if not isinstance(model, str):
+            model = None
+
         await self._audit(
             "agent_decision",
             {
-                "decision_number": stats.decisions,
+                "decision_number": self.budget.stats.decisions,
                 "summary": decision.text,
                 "finish_reason": decision.finish_reason,
+                "model": model,
+                "fallback_used": getattr(self.provider, "fallback_used", False) is True,
                 "tool_calls": [asdict(call) for call in decision.tool_calls],
                 "usage": asdict(usage),
                 "cumulative_usage": {
@@ -119,6 +128,32 @@ class AutonomousAgentEngine:
             raise ExecutionHalted(
                 TerminationReason.RECOVERY_BUDGET_EXHAUSTED,
                 "Requested recovery batch exceeds remaining budget",
+            )
+
+    async def _record_tool_request(self, payload: dict) -> None:
+        """Persist tool admission and execution progress atomically."""
+        async with transaction() as session:
+            run = await session.get(AgentRun, self.context.run_id)
+
+            if run is None or run.status != "running":
+                raise ExecutionHalted(
+                    TerminationReason.ESCALATED, "Persistent agent run is not active"
+                )
+
+            step = payload["step"]
+
+            if step <= run.step_count:
+                raise AgentProtocolError("Tool execution step is not monotonic")
+
+            run.step_count = step
+            await append_event(
+                session,
+                event_type="agent_tool_requested",
+                payload={
+                    "incident_id": self.context.incident_id,
+                    **payload,
+                },
+                run_id=self.context.run_id,
             )
 
     async def _execute_loop(self) -> tuple[TerminationReason, str]:
@@ -155,8 +190,7 @@ class AutonomousAgentEngine:
                 self.budget.reserve_tool_call(recovery=is_recovery)
                 step = self.budget.stats.tool_calls
 
-                await self._audit(
-                    "agent_tool_requested",
+                await self._record_tool_request(
                     {
                         "step": step,
                         "tool": call.name,

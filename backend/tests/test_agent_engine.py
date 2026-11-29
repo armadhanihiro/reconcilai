@@ -36,6 +36,13 @@ def audit_mock(monkeypatch):
     mock = AsyncMock()
     monkeypatch.setattr("app.agent.engine.record_event", mock)
 
+    async def record_tool_request(engine, payload):
+        await engine._audit("agent_tool_requested", payload)
+
+    monkeypatch.setattr(
+        AutonomousAgentEngine, "_record_tool_request", record_tool_request
+    )
+
     return mock
 
 
