@@ -19,6 +19,7 @@ class Settings(BaseSettings):
     gemini_fallback_model: str = "gemini-3.1-flash-lite"
     gemini_max_retries: int = 2
     gemini_retry_base_delay_seconds: float = 1.0
+    gemini_model_pricing: dict[str, dict[str, float]] = {}
     worker_interval_seconds: float = 0.5
     job_lease_seconds: int = 30
     agent_max_steps: int = 20

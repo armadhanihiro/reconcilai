@@ -10,6 +10,7 @@ from app.agent.contracts import (
     AgentProviderError,
     AgentProviderTimeout,
 )
+from app.agent.cost import estimate_generation_cost
 from app.agent.guard import ExecutionGuard
 from app.agent.prompts import build_initial_message
 from app.agent.provider import AgentProvider
@@ -87,6 +88,13 @@ class AutonomousAgentEngine:
         if not isinstance(model, str):
             model = None
 
+        estimated_cost = estimate_generation_cost(
+            model=model,
+            input_tokens=decision.usage.input_tokens,
+            output_tokens=decision.usage.output_tokens,
+            thinking_tokens=decision.usage.thinking_tokens,
+        )
+
         await self._audit(
             "agent_decision",
             {
@@ -103,6 +111,7 @@ class AutonomousAgentEngine:
                     "thinking_tokens": stats.thinking_tokens,
                     "total_tokens": stats.total_tokens,
                 },
+                "estimated_cost_usd": estimated_cost,
                 "remaining_steps": (self.budget.remaining_steps),
                 "remaining_recoveries": (self.budget.remaining_recoveries),
                 "elapsed_seconds": round(self.budget.elapsed_seconds, 3),

@@ -19,6 +19,7 @@ class TerminationReason(str, Enum):
     PROVIDER_ERROR = "provider_error"
     PROTOCOL_ERROR = "protocol_error"
     INTERNAL_ERROR = "internal_error"
+    ORPHANED_RUN = "orphaned_run"
 
 
 class ExecutionHalted(RuntimeError):

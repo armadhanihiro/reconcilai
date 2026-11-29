@@ -45,11 +45,16 @@ async def get_run_monitoring(run_id: str) -> dict | None:
             "last_provider_retry": None,
             "fallback_event": None,
             "estimated_cost_usd": None,
+            "cost_estimation_complete": False,
+            "priced_decisions": 0,
+            "unpriced_decisions": 0,
             "termination_reason": None,
             "verified_success": False,
             "last_event_id": None,
             "last_event_at": None,
         }
+
+        estimated_cost_total = 0.0
 
         for event in events:
             payload = event.payload
@@ -60,6 +65,13 @@ async def get_run_monitoring(run_id: str) -> dict | None:
                 monitoring["phase"] = "investigating"
 
             elif event.event_type == "agent_decision":
+                cost = payload.get("estimated_cost_usd")
+                if isinstance(cost, (int, float)) and not isinstance(cost, bool):
+                    estimated_cost_total += cost
+                    monitoring["priced_decisions"] += 1
+                else:
+                    monitoring["unpriced_decisions"] += 1
+
                 monitoring["phase"] = "deciding"
                 monitoring["decision_count"] += 1
                 monitoring["last_decision"] = payload.get("summary")
@@ -139,5 +151,11 @@ async def get_run_monitoring(run_id: str) -> dict | None:
         if run.status != "running":
             monitoring["phase"] = run.status
             monitoring["current_tool"] = None
+
+        monitoring["cost_estimation_complete"] = (
+            monitoring["priced_decisions"] > 0 and monitoring["unpriced_decisions"] == 0
+        )
+        if monitoring["cost_estimation_complete"]:
+            monitoring["estimated_cost_usd"] = round(estimated_cost_total, 10)
 
         return monitoring

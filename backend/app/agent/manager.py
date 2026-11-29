@@ -12,6 +12,7 @@ from app.agent.repository import (
     create_agent_run,
     finalize_agent_run,
     get_agent_run,
+    reconcile_orphaned_runs,
 )
 from app.agent.runtime import ExecutionOutcome, ExecutionStats, TerminationReason
 from app.database.audit import record_event
@@ -75,12 +76,17 @@ class AgentRunManager:
         return self._active.run_id
 
     async def startup(self) -> None:
-        """Prepare manager for application startup."""
+        """Prepare manager and reconcile abandoned executions."""
         async with self._lock:
             if self.is_running:
                 raise AgentRunConflictError(
                     "Cannot initialize while an agent is running"
                 )
+
+            reconciled = await reconcile_orphaned_runs()
+
+            if reconciled:
+                logger.warning("Reconciled %d orphaned agent run(s)", len(reconciled))
 
             self._active = None
             self._closing = False

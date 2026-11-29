@@ -212,3 +212,62 @@ async def finalize_agent_run(run_id: str, outcome: ExecutionOutcome) -> dict:
 
         await session.flush()
         return serialize_model(run)
+
+
+async def reconcile_orphaned_runs() -> list[dict]:
+    """Safely terminate abandoned runs during application startup."""
+    reconciled = []
+
+    async with transaction() as session:
+        result = await session.scalars(
+            select(AgentRun).where(AgentRun.status == "running")
+        )
+
+        for run in result.all():
+            incident = await session.get(Incident, run.incident_id)
+            run.status = "failed"
+            run.finished_at = utc_now()
+
+            if incident is not None and incident.status == "investigating":
+                incident.status = "escalated"
+
+            incident_status = incident.status if incident is not None else None
+
+            await append_event(
+                session,
+                event_type="agent_run_finalized",
+                payload={
+                    "incident_id": run.incident_id,
+                    "run_status": run.status,
+                    "incident_status": incident_status,
+                    "termination_reason": (TerminationReason.ORPHANED_RUN.value),
+                    "message": (
+                        "Previous execution was interrupted "
+                        "before a terminal outcome was persisted"
+                    ),
+                    "stats": None,
+                    "elapsed_seconds": None,
+                    "committed_recovery_actions": (run.recovery_count),
+                    "verified_success": False,
+                },
+                run_id=run.id,
+            )
+
+            await append_event(
+                session,
+                event_type="orphaned_run_reconciled",
+                payload={
+                    "incident_id": run.incident_id,
+                    "run_id": run.id,
+                    "preserved_step_count": run.step_count,
+                    "preserved_recovery_count": (run.recovery_count),
+                    "automatic_resume": False,
+                },
+                run_id=run.id,
+            )
+
+            reconciled.append(serialize_model(run))
+
+        await session.flush()
+
+    return reconciled
