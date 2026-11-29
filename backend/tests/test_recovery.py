@@ -68,7 +68,7 @@ async def execute(name, context, job_ids=None):
 
 def test_complete_registry():
     registry = create_agent_registry()
-    assert len(registry.list_tools()) == 11
+    assert len(registry.list_tools()) == 12
 
 
 @pytest.mark.asyncio

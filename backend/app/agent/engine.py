@@ -122,6 +122,14 @@ class AutonomousAgentEngine:
         """Reject oversized batches before any tool executes."""
         calls = decision.tool_calls
 
+        if len(calls) > 1 and any(
+            self._tool_categories.get(call.name) == ToolCategory.VERIFICATION
+            for call in calls
+        ):
+            raise AgentProtocolError(
+                "Verification must be requested as a standalone tool call"
+            )
+
         if len(calls) > self.budget.remaining_steps:
             raise ExecutionHalted(
                 TerminationReason.STEP_BUDGET_EXHAUSTED,
@@ -230,6 +238,19 @@ class AutonomousAgentEngine:
                 )
 
                 results.append(result)
+
+                if (
+                    self._tool_categories.get(call.name) == ToolCategory.VERIFICATION
+                    and call.name == "request_verification"
+                    and result.success
+                    and result.data.get("passed") is True
+                ):
+                    await self._checkpoint()
+                    return (
+                        TerminationReason.VERIFICATION_REQUIRED,
+                        "Independent verification passed. "
+                        "Atomic final verification is required.",
+                    )
 
             await self._checkpoint()
             decision = await self.guard.run_bounded(self.provider.respond(results))

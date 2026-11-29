@@ -63,11 +63,20 @@ class ToolRegistry:
                 message="Requested tool is not registered",
             )
 
-        # Fail closed until the deterministic policy gate exists.
-        if definition.category != ToolCategory.INSPECTION and not (
-            definition.category == ToolCategory.RECOVERY
-            and name in ALLOWED_RECOVERY_ACTIONS
-        ):
+        # Only explicitly approved tool categories may execute.
+        approved = (
+            definition.category == ToolCategory.INSPECTION
+            or (
+                definition.category == ToolCategory.RECOVERY
+                and name in ALLOWED_RECOVERY_ACTIONS
+            )
+            or (
+                definition.category == ToolCategory.VERIFICATION
+                and name == "request_verification"
+            )
+        )
+
+        if not approved:
             return ToolResult(
                 tool=name,
                 success=False,
