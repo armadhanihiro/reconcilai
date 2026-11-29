@@ -5,6 +5,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 
+from app.agent.manager import agent_manager
+from app.api.agent import router as agent_router
 from app.config import settings
 from app.database.audit import get_events
 from app.database.models import Incident
@@ -13,31 +15,30 @@ from app.database.session import check_database, close_database, read_snapshot
 from app.environment.metrics import get_metrics
 from app.environment.orders import create_order, get_order, get_orders
 from app.environment.worker import worker
-from app.scenarios.definitions import (
-    SCENARIO_DEFINITIONS,
-    ScenarioType,
-)
-from app.scenarios.simulator import (
-    ScenarioConflictError,
-    inject_incident,
-)
+from app.scenarios.definitions import SCENARIO_DEFINITIONS, ScenarioType
+from app.scenarios.simulator import ScenarioConflictError, inject_incident
 
 
 @asynccontextmanager
-async def lifespan(_app: FastAPI):
-    """Initialize and shut down application resources."""
+async def lifespan(app: FastAPI):
     try:
         await check_database()
         await initialize_system_state()
+        await agent_manager.startup()
         await worker.start()
 
         yield
 
     finally:
         try:
-            await worker.stop()
+            await agent_manager.shutdown()
+
         finally:
-            await close_database()
+            try:
+                await worker.stop()
+
+            finally:
+                await close_database()
 
 
 app = FastAPI(
@@ -46,7 +47,7 @@ app = FastAPI(
     version=settings.app_version,
     lifespan=lifespan,
 )
-
+app.include_router(agent_router)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origins,

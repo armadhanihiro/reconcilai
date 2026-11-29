@@ -1,0 +1,111 @@
+"""REST API for autonomous agent execution and monitoring."""
+
+from typing import Annotated
+
+from fastapi import APIRouter, HTTPException, Query
+from pydantic import BaseModel, ConfigDict, Field
+
+from app.agent.manager import agent_manager
+from app.agent.repository import (
+    AgentRunConflictError,
+    IncidentNotFoundError,
+    get_active_agent_run,
+    get_agent_run,
+    list_agent_runs,
+)
+from app.database.audit import get_events
+
+router = APIRouter(prefix="/api/agent", tags=["Agent"])
+
+
+class StartRunRequest(BaseModel):
+    """Request to investigate an existing incident."""
+
+    model_config = ConfigDict(extra="forbid")
+    incident_id: str = Field(
+        min_length=36,
+        max_length=36,
+        strict=True,
+        pattern=(
+            r"^[0-9a-fA-F]{8}-"
+            r"[0-9a-fA-F]{4}-"
+            r"[0-9a-fA-F]{4}-"
+            r"[0-9a-fA-F]{4}-"
+            r"[0-9a-fA-F]{12}$"
+        ),
+    )
+
+
+@router.post("/runs", status_code=202)
+async def start_run(request: StartRunRequest):
+    """Start an autonomous background execution."""
+    try:
+        return await agent_manager.start_run(request.incident_id)
+
+    except IncidentNotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+    except AgentRunConflictError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+
+
+@router.get("/runs")
+async def get_runs(
+    incident_id: str | None = None, limit: Annotated[int, Query(ge=1, le=1000)] = 100
+):
+    """List persisted execution history."""
+    return await list_agent_runs(incident_id=incident_id, limit=limit)
+
+
+@router.get("/runs/active")
+async def get_active_run():
+    """Retrieve current persistent and runtime state."""
+    run = await get_active_agent_run()
+
+    return {
+        "active": run is not None,
+        "runtime_running": agent_manager.is_running,
+        "runtime_run_id": agent_manager.active_run_id,
+        "run": run,
+    }
+
+
+@router.get("/runs/{run_id}")
+async def get_run(run_id: str):
+    """Retrieve one persisted agent run."""
+    run = await get_agent_run(run_id)
+
+    if run is None:
+        raise HTTPException(status_code=404, detail="Agent run not found")
+
+    return run
+
+
+@router.get("/runs/{run_id}/audit")
+async def get_run_audit(
+    run_id: str,
+    limit: Annotated[int, Query(ge=1, le=1000)] = 100,
+    after_id: Annotated[int | None, Query(ge=0)] = None,
+):
+    """Retrieve execution trace with incremental polling."""
+    run = await get_agent_run(run_id)
+
+    if run is None:
+        raise HTTPException(status_code=404, detail="Agent run not found")
+
+    return await get_events(run_id=run_id, limit=limit, after_id=after_id)
+
+
+@router.post("/runs/{run_id}/stop", status_code=202)
+async def stop_run(run_id: str):
+    """Request cooperative cancellation."""
+    run = await get_agent_run(run_id)
+
+    if run is None:
+        raise HTTPException(status_code=404, detail="Agent run not found")
+
+    try:
+        return await agent_manager.stop_run(run_id)
+
+    except AgentRunConflictError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc

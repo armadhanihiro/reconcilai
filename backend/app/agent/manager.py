@@ -63,6 +63,17 @@ class AgentRunManager:
 
         return self._active.run_id
 
+    async def startup(self) -> None:
+        """Prepare manager for application startup."""
+        async with self._lock:
+            if self.is_running:
+                raise AgentRunConflictError(
+                    "Cannot initialize while an agent is running"
+                )
+
+            self._active = None
+            self._closing = False
+
     async def start_run(self, incident_id: str) -> dict:
         """Claim an incident and launch its background agent."""
         async with self._lock:
