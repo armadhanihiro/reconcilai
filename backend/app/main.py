@@ -10,16 +10,24 @@ from app.database.repositories import initialize_system_state
 from app.database.session import check_database, close_database
 from app.environment.metrics import get_metrics
 from app.environment.orders import create_order, get_order, get_orders
+from app.environment.worker import worker
 
 
 @asynccontextmanager
-async def lifespan(app: FastAPI):
+async def lifespan(_app: FastAPI):
+    """Initialize and shut down application resources."""
     try:
         await check_database()
         await initialize_system_state()
+        await worker.start()
+
         yield
+
     finally:
-        await close_database()
+        try:
+            await worker.stop()
+        finally:
+            await close_database()
 
 
 app = FastAPI(
