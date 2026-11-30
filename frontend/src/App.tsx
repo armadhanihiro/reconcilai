@@ -13,6 +13,7 @@ import { BusinessOverview } from './components/dashboard/BusinessOverview'
 import { SystemHealth } from './components/dashboard/SystemHealth'
 import { IncidentControls } from './components/dashboard/IncidentControls'
 import { RunHistory } from './components/agent/RunHistory'
+import { LiveExecution } from './components/agent/LiveExecution'
 import { Panel } from './components/ui/Panel'
 import { StatusBadge } from './components/ui/StatusBadge'
 
@@ -28,8 +29,6 @@ function App() {
 
   const [selectedRunId, setSelectedRunId] = useState<string | null>(null)
   const displayedRunId = selectedRunId ?? data?.activeRun.run?.id ?? data?.runs[0]?.id ?? null
-  const displayedRun = data?.runs.find((run) => run.id === displayedRunId) ?? (data?.activeRun.run?.id === displayedRunId
-                    ? data?.activeRun.run : null)
 
   return (
     <div className="min-h-screen bg-background">
@@ -137,69 +136,22 @@ function App() {
               />
 
               <div className="min-w-0 space-y-5">
-                <Panel
-                  title="Autonomous execution"
-                  subtitle="Selected recovery run"
-                  icon={Terminal}
-                  action={
-                    displayedRun && (
-                      <StatusBadge
-                        label={displayedRun.status}
-                        tone={
-                          displayedRun.status === 'succeeded'
-                            ? 'success'
-                            : displayedRun.status === 'running'
-                              ? 'info'
-                              : 'neutral'
-                        }
-                      />
-                    )
-                  }
-                >
-                  {displayedRun ? (
-                    <div className="space-y-5">
-                      <div>
-                        <p className="text-xs text-muted">Run ID</p>
-
-                        <p className="mt-1 break-all font-mono text-xs">
-                          {displayedRun.id}
-                        </p>
-                      </div>
-
-                      <div className="grid grid-cols-2 gap-3">
-                        <div className="rounded-lg border border-border bg-background p-4">
-                          <p className="text-xs text-muted">Tool calls</p>
-
-                          <p className="mt-2 font-mono text-2xl">
-                            {displayedRun.step_count}
-                          </p>
-                        </div>
-
-                        <div className="rounded-lg border border-border bg-background p-4">
-                          <p className="text-xs text-muted">
-                            Recovery actions
-                          </p>
-
-                          <p className="mt-2 font-mono text-2xl">
-                            {displayedRun.recovery_count}
-                          </p>
-                        </div>
-                      </div>
+                {displayedRunId ? (
+                  <LiveExecution
+                    key={displayedRunId}
+                    runId={displayedRunId}
+                  />
+                ) : (
+                  <Panel
+                    title="Autonomous execution"
+                    subtitle="Live provider telemetry"
+                    icon={Terminal}
+                  >
+                    <div className="py-12 text-center text-sm text-muted">
+                      No execution selected
                     </div>
-                  ) : (
-                    <div className="flex flex-col items-center py-12 text-center">
-                      <Terminal className="mb-3 h-8 w-8 text-muted" />
-
-                      <p className="text-sm text-muted">
-                        No execution selected
-                      </p>
-                    </div>
-                  )}
-
-                  <div className="mt-5 rounded-lg border border-dashed border-border p-4 text-xs text-muted">
-                    Live execution trace integration pending.
-                  </div>
-                </Panel>
+                  </Panel>
+                )}
 
                 <Panel
                   title="Independent verification"

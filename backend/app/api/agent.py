@@ -2,7 +2,8 @@
 
 from typing import Annotated
 
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, HTTPException, Query, Request
+from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field
 
 from app.agent.manager import agent_manager
@@ -14,6 +15,7 @@ from app.agent.repository import (
     get_agent_run,
     list_agent_runs,
 )
+from app.agent.streaming import stream_run_events
 from app.database.audit import get_events
 
 router = APIRouter(prefix="/api/agent", tags=["Agent"])
@@ -121,3 +123,37 @@ async def get_monitoring(run_id: str):
         raise HTTPException(status_code=404, detail="Agent run not found")
 
     return monitoring
+
+
+@router.get("/runs/{run_id}/stream")
+async def stream_agent_run(
+    run_id: str, request: Request, after_id: int = Query(default=0, ge=0)
+):
+    run = await get_agent_run(run_id)
+
+    if run is None:
+        raise HTTPException(status_code=404, detail="Agent run not found")
+
+    last_event_id = request.headers.get("last-event-id")
+
+    if last_event_id:
+        try:
+            header_cursor = int(last_event_id)
+
+            if header_cursor < 0:
+                raise ValueError
+
+            after_id = max(after_id, header_cursor)
+        except ValueError as exc:
+            raise HTTPException(
+                status_code=400, detail="Invalid Last-Event-ID"
+            ) from exc
+
+    return StreamingResponse(
+        stream_run_events(request=request, run_id=run_id, after_id=after_id),
+        media_type="text/event-stream",
+        headers={
+            "Cache-Control": "no-cache, no-transform",
+            "X-Accel-Buffering": "no",
+        },
+    )

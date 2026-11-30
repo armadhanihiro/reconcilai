@@ -110,3 +110,7 @@ export const api = {
     killSwitch: (reason: string) => post<EmergencyStopResult>('/api/safety/kill-switch', { reason }),
     resetKillSwitch: (reason: string) => post<SafetyStatus>('/api/safety/reset', { reason }),
 }
+
+export function getRunStreamUrl(runId: string, afterId = 0): string {
+    return (`${API_BASE}/api/agent/runs/` + `${encodeURIComponent(runId)}/stream?after_id=${afterId}`)
+}
