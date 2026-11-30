@@ -7,10 +7,15 @@ from sqlalchemy import select
 
 from app.agent.manager import agent_manager
 from app.api.agent import router as agent_router
+from app.api.safety import router as safety_router
 from app.config import settings
 from app.database.audit import get_events
 from app.database.models import Incident
-from app.database.repositories import initialize_system_state, serialize_model
+from app.database.repositories import (
+    SystemStateRepository,
+    initialize_system_state,
+    serialize_model,
+)
 from app.database.session import check_database, close_database, read_snapshot
 from app.environment.metrics import get_metrics
 from app.environment.orders import create_order, get_order, get_orders
@@ -25,7 +30,14 @@ async def lifespan(app: FastAPI):
         await check_database()
         await initialize_system_state()
         await agent_manager.startup()
-        await worker.start()
+
+        async with read_snapshot() as session:
+            kill_switch = await SystemStateRepository.get(
+                session, "kill_switch", "true"
+            )
+
+        if kill_switch == "false":
+            await worker.start()
 
         yield
 
@@ -48,6 +60,7 @@ app = FastAPI(
     lifespan=lifespan,
 )
 app.include_router(agent_router)
+app.include_router(safety_router)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origins,

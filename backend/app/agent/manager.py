@@ -3,7 +3,7 @@
 import asyncio
 import logging
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from app.agent.engine import AutonomousAgentEngine
 from app.agent.gemini import GeminiProvider
@@ -155,11 +155,33 @@ class AgentRunManager:
             )
 
         try:
-            await finalize_agent_run(run_id, outcome)
+            async with self._lock:
+                if (
+                    isinstance(engine, AutonomousAgentEngine)
+                    and engine.guard.stop_requested
+                ):
+                    outcome = replace(
+                        outcome,
+                        reason=engine.guard.stop_reason,
+                        message="Execution stopped before finalization.",
+                    )
+
+                await finalize_agent_run(run_id, outcome)
 
         except Exception:
             logger.exception("Failed to persist terminal state for run %s", run_id)
             raise
+
+    async def emergency_stop(self) -> str | None:
+        """Immediately signal cancellation of an active execution."""
+        async with self._lock:
+            active = self._active
+
+            if active is None or active.task.done():
+                return None
+
+            active.engine.request_stop(TerminationReason.KILL_SWITCH)
+            return active.run_id
 
     async def stop_run(self, run_id: str) -> dict:
         """Signal cooperative cancellation for an owned run."""

@@ -17,21 +17,32 @@ class ExecutionGuard:
     def __init__(self, budget: ExecutionBudget) -> None:
         self.budget = budget
         self._stop_requested = asyncio.Event()
+        self._stop_reason = TerminationReason.CANCELLED
 
     @property
     def stop_requested(self) -> bool:
         return self._stop_requested.is_set()
 
-    def request_stop(self) -> None:
-        """Request cooperative cancellation."""
+    def request_stop(
+        self, reason: TerminationReason = TerminationReason.CANCELLED
+    ) -> None:
+        """Request cancellation with an explicit termination reason."""
+        if reason not in {TerminationReason.CANCELLED, TerminationReason.KILL_SWITCH}:
+            raise ValueError("Invalid stop reason")
+
+        if not self.stop_requested or reason == TerminationReason.KILL_SWITCH:
+            self._stop_reason = reason
+
         self._stop_requested.set()
+
+    @property
+    def stop_reason(self) -> TerminationReason:
+        return self._stop_reason
 
     async def checkpoint(self) -> None:
         """Verify execution is still authorized."""
         if self.stop_requested:
-            raise ExecutionHalted(
-                TerminationReason.CANCELLED, "Agent cancellation requested"
-            )
+            raise ExecutionHalted(self._stop_reason, "Agent cancellation requested")
 
         self.budget.check_deadline()
 
@@ -56,9 +67,7 @@ class ExecutionGuard:
             self.budget.check_deadline()
 
             if self.stop_requested:
-                raise ExecutionHalted(
-                    TerminationReason.CANCELLED, "Agent cancellation requested"
-                )
+                raise ExecutionHalted(self._stop_reason, "Agent cancellation requested")
 
             done, _ = await asyncio.wait(
                 {task, stop_task},

@@ -56,9 +56,11 @@ class AutonomousAgentEngine:
             definition.name: definition.category for definition in registry.list_tools()
         }
 
-    def request_stop(self) -> None:
+    def request_stop(
+        self, reason: TerminationReason = TerminationReason.CANCELLED
+    ) -> None:
         """Cancel the current operation and prevent further work."""
-        self.guard.request_stop()
+        self.guard.request_stop(reason)
 
     async def _audit(self, event_type: str, payload: dict) -> None:
         await record_event(
