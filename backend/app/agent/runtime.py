@@ -9,6 +9,7 @@ class TerminationReason(str, Enum):
     """Explicit reasons for ending an agent execution."""
 
     VERIFICATION_REQUIRED = "verification_required"
+    VERIFICATION_PASSED = "verification_passed"
     VERIFIED_SUCCESS = "verified_success"
     ESCALATED = "escalated"
     KILL_SWITCH = "kill_switch"

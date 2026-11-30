@@ -201,7 +201,8 @@ async def test_passed_verification_stops_further_model_calls(isolated_database):
         context, provider, ExecutionLimits(max_steps=1, max_recovery_actions=0)
     )
     outcome = await engine.run()
-    assert outcome.reason == TerminationReason.VERIFICATION_REQUIRED
+    assert outcome.reason == TerminationReason.VERIFICATION_PASSED
+    assert not outcome.succeeded
     assert "Atomic final verification" in outcome.message
     assert outcome.stats.tool_calls == 1
     assert outcome.stats.recovery_attempts == 0

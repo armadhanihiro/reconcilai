@@ -7,6 +7,7 @@ from app.database.audit import append_event
 from app.database.models import AgentRun, Incident, generate_id, utc_now
 from app.database.repositories import SystemStateRepository, serialize_model
 from app.database.session import read_snapshot, transaction
+from app.verifier.finalization import evaluate_finalization
 
 
 class AgentRunConflictError(RuntimeError):
@@ -143,7 +144,10 @@ async def update_run_progress(run_id: str, step_count: int) -> dict:
 
 def terminal_statuses(reason: TerminationReason) -> tuple[str, str]:
     """Map an execution outcome to safe persistent states."""
-    if reason == TerminationReason.VERIFIED_SUCCESS:
+    if reason in {
+        TerminationReason.VERIFIED_SUCCESS,
+        TerminationReason.VERIFICATION_PASSED,
+    }:
         raise AgentRunConflictError(
             "Verified success requires independent verification"
         )
@@ -166,10 +170,13 @@ def terminal_statuses(reason: TerminationReason) -> tuple[str, str]:
 
 
 async def finalize_agent_run(run_id: str, outcome: ExecutionOutcome) -> dict:
-    """Persist a non-verified terminal outcome atomically."""
+    """Persist terminal status with atomic independent verification."""
     from dataclasses import asdict
 
-    run_status, incident_status = terminal_statuses(outcome.reason)
+    if outcome.reason == TerminationReason.VERIFIED_SUCCESS:
+        raise AgentRunConflictError(
+            "Verified success requires independent verification"
+        )
 
     async with transaction() as session:
         run = await session.get(AgentRun, run_id)
@@ -188,10 +195,57 @@ async def finalize_agent_run(run_id: str, outcome: ExecutionOutcome) -> dict:
         if incident.status != "investigating":
             raise AgentRunConflictError("Incident is not under investigation")
 
-        run.status = run_status
-        run.finished_at = utc_now()
+        reason = outcome.reason
+        message = outcome.message
+        verified_success = False
         run.step_count = max(run.step_count, outcome.stats.tool_calls)
+        await session.flush()
+
+        kill_switch = await SystemStateRepository.get(session, "kill_switch", "true")
+
+        if kill_switch != "false":
+            reason = TerminationReason.KILL_SWITCH
+            message = "Emergency stop prevents successful finalization."
+
+        elif reason == TerminationReason.VERIFICATION_PASSED:
+            decision = await evaluate_finalization(session, run, incident)
+            reason = decision.reason
+            message = decision.message
+            verified_success = decision.verified
+
+            await append_event(
+                session,
+                event_type="final_verification_completed",
+                payload={
+                    "incident_id": incident.id,
+                    "run_id": run.id,
+                    "passed": verified_success,
+                    "termination_reason": reason.value,
+                    "message": message,
+                    "report": (
+                        decision.report.to_dict()
+                        if decision.report is not None
+                        else None
+                    ),
+                },
+                run_id=run.id,
+            )
+
+        if verified_success:
+            run_status = "succeeded"
+            incident_status = "resolved"
+            await SystemStateRepository.set(session, "fault_mode", "none")
+
+        else:
+            run_status, incident_status = terminal_statuses(reason)
+
+        finished_at = utc_now()
+        run.status = run_status
+        run.finished_at = finished_at
         incident.status = incident_status
+
+        if verified_success:
+            incident.resolved_at = finished_at
 
         await append_event(
             session,
@@ -200,12 +254,12 @@ async def finalize_agent_run(run_id: str, outcome: ExecutionOutcome) -> dict:
                 "incident_id": incident.id,
                 "run_status": run_status,
                 "incident_status": incident_status,
-                "termination_reason": outcome.reason.value,
-                "message": outcome.message,
+                "termination_reason": reason.value,
+                "message": message,
                 "stats": asdict(outcome.stats),
                 "elapsed_seconds": outcome.elapsed_seconds,
                 "committed_recovery_actions": run.recovery_count,
-                "verified_success": False,
+                "verified_success": verified_success,
             },
             run_id=run.id,
         )

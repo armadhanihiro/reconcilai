@@ -247,7 +247,7 @@ class AutonomousAgentEngine:
                 ):
                     await self._checkpoint()
                     return (
-                        TerminationReason.VERIFICATION_REQUIRED,
+                        TerminationReason.VERIFICATION_PASSED,
                         "Independent verification passed. "
                         "Atomic final verification is required.",
                     )
