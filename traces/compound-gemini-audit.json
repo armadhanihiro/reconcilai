@@ -1,0 +1,1877 @@
+﻿{
+    "value":  [
+                  {
+                      "id":  63,
+                      "run_id":  "d4ac13e0-630b-4c79-94cb-94c8f2c12a6d",
+                      "event_type":  "agent_run_created",
+                      "payload":  {
+                                      "incident_id":  "9bd9c4ac-3e50-4c03-8ee2-e2fa79b6e51e",
+                                      "run_id":  "d4ac13e0-630b-4c79-94cb-94c8f2c12a6d",
+                                      "incident_status":  "investigating",
+                                      "run_status":  "running"
+                                  },
+                      "timestamp":  "2026-11-30T03:24:49.115484+00:00"
+                  },
+                  {
+                      "id":  64,
+                      "run_id":  "d4ac13e0-630b-4c79-94cb-94c8f2c12a6d",
+                      "event_type":  "agent_execution_started",
+                      "payload":  {
+                                      "incident_id":  "9bd9c4ac-3e50-4c03-8ee2-e2fa79b6e51e",
+                                      "limits":  {
+                                                     "max_steps":  20,
+                                                     "max_recovery_actions":  5,
+                                                     "timeout_seconds":  120
+                                                 }
+                                  },
+                      "timestamp":  "2026-11-30T03:24:49.380395+00:00"
+                  },
+                  {
+                      "id":  65,
+                      "run_id":  "d4ac13e0-630b-4c79-94cb-94c8f2c12a6d",
+                      "event_type":  "agent_decision",
+                      "payload":  {
+                                      "incident_id":  "9bd9c4ac-3e50-4c03-8ee2-e2fa79b6e51e",
+                                      "decision_number":  1,
+                                      "summary":  "",
+                                      "finish_reason":  "FinishReason.STOP",
+                                      "model":  "gemini-3.5-flash-lite",
+                                      "fallback_used":  false,
+                                      "tool_calls":  [
+                                                         {
+                                                             "name":  "inspect_system",
+                                                             "arguments":  {
+
+                                                                           },
+                                                             "call_id":  "call_3614227059737724984"
+                                                         }
+                                                     ],
+                                      "usage":  {
+                                                    "input_tokens":  2759,
+                                                    "output_tokens":  10,
+                                                    "thinking_tokens":  0,
+                                                    "total_tokens":  2769
+                                                },
+                                      "cumulative_usage":  {
+                                                               "input_tokens":  2759,
+                                                               "output_tokens":  10,
+                                                               "thinking_tokens":  0,
+                                                               "total_tokens":  2769
+                                                           },
+                                      "estimated_cost_usd":  null,
+                                      "remaining_steps":  20,
+                                      "remaining_recoveries":  5,
+                                      "elapsed_seconds":  1.266
+                                  },
+                      "timestamp":  "2026-11-30T03:24:50.653719+00:00"
+                  },
+                  {
+                      "id":  66,
+                      "run_id":  "d4ac13e0-630b-4c79-94cb-94c8f2c12a6d",
+                      "event_type":  "agent_tool_requested",
+                      "payload":  {
+                                      "incident_id":  "9bd9c4ac-3e50-4c03-8ee2-e2fa79b6e51e",
+                                      "step":  1,
+                                      "tool":  "inspect_system",
+                                      "arguments":  {
+
+                                                    },
+                                      "call_id":  "call_3614227059737724984",
+                                      "recovery":  false
+                                  },
+                      "timestamp":  "2026-11-30T03:24:50.667012+00:00"
+                  },
+                  {
+                      "id":  67,
+                      "run_id":  "d4ac13e0-630b-4c79-94cb-94c8f2c12a6d",
+                      "event_type":  "agent_tool_completed",
+                      "payload":  {
+                                      "incident_id":  "9bd9c4ac-3e50-4c03-8ee2-e2fa79b6e51e",
+                                      "step":  1,
+                                      "tool":  "inspect_system",
+                                      "call_id":  "call_3614227059737724984",
+                                      "recovery":  false,
+                                      "result":  {
+                                                     "tool":  "inspect_system",
+                                                     "success":  true,
+                                                     "data":  {
+                                                                  "observed_at":  "2026-11-30T03:24:50.690463+00:00",
+                                                                  "metrics":  {
+                                                                                  "orders":  {
+                                                                                                 "total":  17,
+                                                                                                 "completed":  7,
+                                                                                                 "pending":  10,
+                                                                                                 "quarantined":  0,
+                                                                                                 "total_amount_cents":  51250
+                                                                                             },
+                                                                                  "jobs":  {
+                                                                                               "queued":  4,
+                                                                                               "processing":  6,
+                                                                                               "failed":  0,
+                                                                                               "completed":  7,
+                                                                                               "quarantined":  0
+                                                                                           },
+                                                                                  "ledger":  {
+                                                                                                 "committed_transactions":  10,
+                                                                                                 "committed_amount_cents":  39000
+                                                                                             },
+                                                                                  "duplicate_transactions":  0,
+                                                                                  "uncertain_transactions":  3,
+                                                                                  "missing_jobs":  0,
+                                                                                  "completion_rate":  41.18,
+                                                                                  "worker_enabled":  false,
+                                                                                  "kill_switch":  false
+                                                                              },
+                                                                  "database_reachable":  true
+                                                              },
+                                                     "error_code":  null,
+                                                     "message":  null
+                                                 },
+                                      "stats":  {
+                                                    "decisions":  1,
+                                                    "tool_calls":  1,
+                                                    "successful_tools":  1,
+                                                    "failed_tools":  0,
+                                                    "recovery_attempts":  0,
+                                                    "successful_recoveries":  0,
+                                                    "input_tokens":  2759,
+                                                    "output_tokens":  10,
+                                                    "thinking_tokens":  0,
+                                                    "total_tokens":  2769
+                                                }
+                                  },
+                      "timestamp":  "2026-11-30T03:24:50.691464+00:00"
+                  },
+                  {
+                      "id":  68,
+                      "run_id":  "d4ac13e0-630b-4c79-94cb-94c8f2c12a6d",
+                      "event_type":  "agent_decision",
+                      "payload":  {
+                                      "incident_id":  "9bd9c4ac-3e50-4c03-8ee2-e2fa79b6e51e",
+                                      "decision_number":  2,
+                                      "summary":  "",
+                                      "finish_reason":  "FinishReason.STOP",
+                                      "model":  "gemini-3.5-flash-lite",
+                                      "fallback_used":  false,
+                                      "tool_calls":  [
+                                                         {
+                                                             "name":  "inspect_worker",
+                                                             "arguments":  {
+
+                                                                           },
+                                                             "call_id":  "call_7804729420740113870"
+                                                         }
+                                                     ],
+                                      "usage":  {
+                                                    "input_tokens":  2957,
+                                                    "output_tokens":  10,
+                                                    "thinking_tokens":  0,
+                                                    "total_tokens":  2967
+                                                },
+                                      "cumulative_usage":  {
+                                                               "input_tokens":  5716,
+                                                               "output_tokens":  20,
+                                                               "thinking_tokens":  0,
+                                                               "total_tokens":  5736
+                                                           },
+                                      "estimated_cost_usd":  null,
+                                      "remaining_steps":  19,
+                                      "remaining_recoveries":  5,
+                                      "elapsed_seconds":  2.485
+                                  },
+                      "timestamp":  "2026-11-30T03:24:51.865288+00:00"
+                  },
+                  {
+                      "id":  69,
+                      "run_id":  "d4ac13e0-630b-4c79-94cb-94c8f2c12a6d",
+                      "event_type":  "agent_tool_requested",
+                      "payload":  {
+                                      "incident_id":  "9bd9c4ac-3e50-4c03-8ee2-e2fa79b6e51e",
+                                      "step":  2,
+                                      "tool":  "inspect_worker",
+                                      "arguments":  {
+
+                                                    },
+                                      "call_id":  "call_7804729420740113870",
+                                      "recovery":  false
+                                  },
+                      "timestamp":  "2026-11-30T03:24:51.870293+00:00"
+                  },
+                  {
+                      "id":  70,
+                      "run_id":  "d4ac13e0-630b-4c79-94cb-94c8f2c12a6d",
+                      "event_type":  "agent_tool_completed",
+                      "payload":  {
+                                      "incident_id":  "9bd9c4ac-3e50-4c03-8ee2-e2fa79b6e51e",
+                                      "step":  2,
+                                      "tool":  "inspect_worker",
+                                      "call_id":  "call_7804729420740113870",
+                                      "recovery":  false,
+                                      "result":  {
+                                                     "tool":  "inspect_worker",
+                                                     "success":  true,
+                                                     "data":  {
+                                                                  "runtime_running":  true,
+                                                                  "worker_enabled":  false,
+                                                                  "kill_switch":  false,
+                                                                  "last_activity":  {
+                                                                                        "event_type":  "worker_started",
+                                                                                        "timestamp":  "2026-11-30T03:23:23.825901+00:00"
+                                                                                    }
+                                                              },
+                                                     "error_code":  null,
+                                                     "message":  null
+                                                 },
+                                      "stats":  {
+                                                    "decisions":  2,
+                                                    "tool_calls":  2,
+                                                    "successful_tools":  2,
+                                                    "failed_tools":  0,
+                                                    "recovery_attempts":  0,
+                                                    "successful_recoveries":  0,
+                                                    "input_tokens":  5716,
+                                                    "output_tokens":  20,
+                                                    "thinking_tokens":  0,
+                                                    "total_tokens":  5736
+                                                }
+                                  },
+                      "timestamp":  "2026-11-30T03:24:51.889699+00:00"
+                  },
+                  {
+                      "id":  71,
+                      "run_id":  "d4ac13e0-630b-4c79-94cb-94c8f2c12a6d",
+                      "event_type":  "agent_decision",
+                      "payload":  {
+                                      "incident_id":  "9bd9c4ac-3e50-4c03-8ee2-e2fa79b6e51e",
+                                      "decision_number":  3,
+                                      "summary":  "",
+                                      "finish_reason":  "FinishReason.STOP",
+                                      "model":  "gemini-3.5-flash-lite",
+                                      "fallback_used":  false,
+                                      "tool_calls":  [
+                                                         {
+                                                             "name":  "inspect_queue",
+                                                             "arguments":  {
+                                                                               "limit":  20
+                                                                           },
+                                                             "call_id":  "call_4538280048500321444"
+                                                         }
+                                                     ],
+                                      "usage":  {
+                                                    "input_tokens":  3058,
+                                                    "output_tokens":  15,
+                                                    "thinking_tokens":  0,
+                                                    "total_tokens":  3073
+                                                },
+                                      "cumulative_usage":  {
+                                                               "input_tokens":  8774,
+                                                               "output_tokens":  35,
+                                                               "thinking_tokens":  0,
+                                                               "total_tokens":  8809
+                                                           },
+                                      "estimated_cost_usd":  null,
+                                      "remaining_steps":  18,
+                                      "remaining_recoveries":  5,
+                                      "elapsed_seconds":  3.532
+                                  },
+                      "timestamp":  "2026-11-30T03:24:52.913357+00:00"
+                  },
+                  {
+                      "id":  72,
+                      "run_id":  "d4ac13e0-630b-4c79-94cb-94c8f2c12a6d",
+                      "event_type":  "agent_tool_requested",
+                      "payload":  {
+                                      "incident_id":  "9bd9c4ac-3e50-4c03-8ee2-e2fa79b6e51e",
+                                      "step":  3,
+                                      "tool":  "inspect_queue",
+                                      "arguments":  {
+                                                        "limit":  20
+                                                    },
+                                      "call_id":  "call_4538280048500321444",
+                                      "recovery":  false
+                                  },
+                      "timestamp":  "2026-11-30T03:24:52.921378+00:00"
+                  },
+                  {
+                      "id":  73,
+                      "run_id":  "d4ac13e0-630b-4c79-94cb-94c8f2c12a6d",
+                      "event_type":  "agent_tool_completed",
+                      "payload":  {
+                                      "incident_id":  "9bd9c4ac-3e50-4c03-8ee2-e2fa79b6e51e",
+                                      "step":  3,
+                                      "tool":  "inspect_queue",
+                                      "call_id":  "call_4538280048500321444",
+                                      "recovery":  false,
+                                      "result":  {
+                                                     "tool":  "inspect_queue",
+                                                     "success":  true,
+                                                     "data":  {
+                                                                  "jobs":  [
+                                                                               {
+                                                                                   "job_id":  "d039a193-8769-450a-bfec-f79d23afa966",
+                                                                                   "order_id":  "f9dbede8-35fb-49e7-9bf1-3837b9c836fe",
+                                                                                   "job_status":  "queued",
+                                                                                   "order_status":  "pending",
+                                                                                   "amount_cents":  1000,
+                                                                                   "attempts":  0,
+                                                                                   "lease_expires_at":  null,
+                                                                                   "lease_expired":  false,
+                                                                                   "last_error":  null,
+                                                                                   "ledger_exists":  false,
+                                                                                   "transaction_id":  null
+                                                                               },
+                                                                               {
+                                                                                   "job_id":  "971f46fe-6ccb-4c2b-8a7e-35672d670c93",
+                                                                                   "order_id":  "6a6856ed-94d9-4b90-b642-9be263b31ce7",
+                                                                                   "job_status":  "queued",
+                                                                                   "order_status":  "pending",
+                                                                                   "amount_cents":  1250,
+                                                                                   "attempts":  0,
+                                                                                   "lease_expires_at":  null,
+                                                                                   "lease_expired":  false,
+                                                                                   "last_error":  null,
+                                                                                   "ledger_exists":  false,
+                                                                                   "transaction_id":  null
+                                                                               },
+                                                                               {
+                                                                                   "job_id":  "35b73e6e-2979-4664-bacb-5ccaf0b933a0",
+                                                                                   "order_id":  "2a762438-6717-4807-a48b-4dbf053154fd",
+                                                                                   "job_status":  "queued",
+                                                                                   "order_status":  "pending",
+                                                                                   "amount_cents":  1500,
+                                                                                   "attempts":  0,
+                                                                                   "lease_expires_at":  null,
+                                                                                   "lease_expired":  false,
+                                                                                   "last_error":  null,
+                                                                                   "ledger_exists":  false,
+                                                                                   "transaction_id":  null
+                                                                               },
+                                                                               {
+                                                                                   "job_id":  "05352462-dac4-4c7e-83fb-c24666bd45fb",
+                                                                                   "order_id":  "0f8ce367-e3cc-4042-8d41-a1bf66711180",
+                                                                                   "job_status":  "queued",
+                                                                                   "order_status":  "pending",
+                                                                                   "amount_cents":  1750,
+                                                                                   "attempts":  0,
+                                                                                   "lease_expires_at":  null,
+                                                                                   "lease_expired":  false,
+                                                                                   "last_error":  null,
+                                                                                   "ledger_exists":  false,
+                                                                                   "transaction_id":  null
+                                                                               },
+                                                                               {
+                                                                                   "job_id":  "c724ba94-e0ce-4216-802e-4ab13f1fc864",
+                                                                                   "order_id":  "bb1a89bc-3718-41b4-aff1-6eeda8dc10f1",
+                                                                                   "job_status":  "processing",
+                                                                                   "order_status":  "pending",
+                                                                                   "amount_cents":  2000,
+                                                                                   "attempts":  1,
+                                                                                   "lease_expires_at":  "2026-11-29T10:27:54.298115+00:00",
+                                                                                   "lease_expired":  true,
+                                                                                   "last_error":  "Processing lease expired",
+                                                                                   "ledger_exists":  false,
+                                                                                   "transaction_id":  null
+                                                                               },
+                                                                               {
+                                                                                   "job_id":  "5e5c074c-569e-4464-80a5-12c7a8b3387f",
+                                                                                   "order_id":  "cebb5318-4469-401d-aa24-98329349edcc",
+                                                                                   "job_status":  "processing",
+                                                                                   "order_status":  "pending",
+                                                                                   "amount_cents":  2250,
+                                                                                   "attempts":  1,
+                                                                                   "lease_expires_at":  "2026-11-29T10:27:54.298115+00:00",
+                                                                                   "lease_expired":  true,
+                                                                                   "last_error":  "Processing lease expired",
+                                                                                   "ledger_exists":  false,
+                                                                                   "transaction_id":  null
+                                                                               },
+                                                                               {
+                                                                                   "job_id":  "addf4286-0a56-4423-a454-72c46315eebc",
+                                                                                   "order_id":  "b20c3f1a-10fd-4140-822d-b48c0b9c0555",
+                                                                                   "job_status":  "processing",
+                                                                                   "order_status":  "pending",
+                                                                                   "amount_cents":  2500,
+                                                                                   "attempts":  1,
+                                                                                   "lease_expires_at":  "2026-11-29T10:27:54.298115+00:00",
+                                                                                   "lease_expired":  true,
+                                                                                   "last_error":  "Processing lease expired",
+                                                                                   "ledger_exists":  false,
+                                                                                   "transaction_id":  null
+                                                                               },
+                                                                               {
+                                                                                   "job_id":  "7fc00ef1-b09f-4044-98e7-be5e1a739bea",
+                                                                                   "order_id":  "bea782fd-de27-491f-8724-0b829d179440",
+                                                                                   "job_status":  "processing",
+                                                                                   "order_status":  "pending",
+                                                                                   "amount_cents":  2750,
+                                                                                   "attempts":  1,
+                                                                                   "lease_expires_at":  "2026-11-29T10:27:54.298115+00:00",
+                                                                                   "lease_expired":  true,
+                                                                                   "last_error":  "Acknowledgement timeout",
+                                                                                   "ledger_exists":  true,
+                                                                                   "transaction_id":  "4a5d2663-bdfc-48ce-9623-16f8ee86fc82"
+                                                                               },
+                                                                               {
+                                                                                   "job_id":  "964b889c-02c6-4a16-adad-f6a44320dc35",
+                                                                                   "order_id":  "f2928f19-21a0-409f-a65e-072483450af7",
+                                                                                   "job_status":  "processing",
+                                                                                   "order_status":  "pending",
+                                                                                   "amount_cents":  3000,
+                                                                                   "attempts":  1,
+                                                                                   "lease_expires_at":  "2026-11-29T10:27:54.298115+00:00",
+                                                                                   "lease_expired":  true,
+                                                                                   "last_error":  "Acknowledgement timeout",
+                                                                                   "ledger_exists":  true,
+                                                                                   "transaction_id":  "a476350b-f265-4adb-9b6a-34348c85b264"
+                                                                               },
+                                                                               {
+                                                                                   "job_id":  "21205b6a-bb6a-48ac-bfe0-17ba3ddd6293",
+                                                                                   "order_id":  "3ef77049-7063-44cd-b322-cfc65b88dd08",
+                                                                                   "job_status":  "processing",
+                                                                                   "order_status":  "pending",
+                                                                                   "amount_cents":  3250,
+                                                                                   "attempts":  1,
+                                                                                   "lease_expires_at":  "2026-11-29T10:27:54.298115+00:00",
+                                                                                   "lease_expired":  true,
+                                                                                   "last_error":  "Acknowledgement timeout",
+                                                                                   "ledger_exists":  true,
+                                                                                   "transaction_id":  "987dce88-3d36-42c2-8e69-6d35164263b4"
+                                                                               }
+                                                                           ],
+                                                                  "returned_count":  10,
+                                                                  "truncated":  false
+                                                              },
+                                                     "error_code":  null,
+                                                     "message":  null
+                                                 },
+                                      "stats":  {
+                                                    "decisions":  3,
+                                                    "tool_calls":  3,
+                                                    "successful_tools":  3,
+                                                    "failed_tools":  0,
+                                                    "recovery_attempts":  0,
+                                                    "successful_recoveries":  0,
+                                                    "input_tokens":  8774,
+                                                    "output_tokens":  35,
+                                                    "thinking_tokens":  0,
+                                                    "total_tokens":  8809
+                                                }
+                                  },
+                      "timestamp":  "2026-11-30T03:24:52.935240+00:00"
+                  },
+                  {
+                      "id":  74,
+                      "run_id":  "d4ac13e0-630b-4c79-94cb-94c8f2c12a6d",
+                      "event_type":  "agent_decision",
+                      "payload":  {
+                                      "incident_id":  "9bd9c4ac-3e50-4c03-8ee2-e2fa79b6e51e",
+                                      "decision_number":  4,
+                                      "summary":  "",
+                                      "finish_reason":  "FinishReason.STOP",
+                                      "model":  "gemini-3.5-flash-lite",
+                                      "fallback_used":  false,
+                                      "tool_calls":  [
+                                                         {
+                                                             "name":  "inspect_transaction",
+                                                             "arguments":  {
+                                                                               "order_id":  "bea782fd-de27-491f-8724-0b829d179440"
+                                                                           },
+                                                             "call_id":  "call_14403697003418143131"
+                                                         }
+                                                     ],
+                                      "usage":  {
+                                                    "input_tokens":  4732,
+                                                    "output_tokens":  49,
+                                                    "thinking_tokens":  0,
+                                                    "total_tokens":  4781
+                                                },
+                                      "cumulative_usage":  {
+                                                               "input_tokens":  13506,
+                                                               "output_tokens":  84,
+                                                               "thinking_tokens":  0,
+                                                               "total_tokens":  13590
+                                                           },
+                                      "estimated_cost_usd":  null,
+                                      "remaining_steps":  17,
+                                      "remaining_recoveries":  5,
+                                      "elapsed_seconds":  4.735
+                                  },
+                      "timestamp":  "2026-11-30T03:24:54.113537+00:00"
+                  },
+                  {
+                      "id":  75,
+                      "run_id":  "d4ac13e0-630b-4c79-94cb-94c8f2c12a6d",
+                      "event_type":  "agent_tool_requested",
+                      "payload":  {
+                                      "incident_id":  "9bd9c4ac-3e50-4c03-8ee2-e2fa79b6e51e",
+                                      "step":  4,
+                                      "tool":  "inspect_transaction",
+                                      "arguments":  {
+                                                        "order_id":  "bea782fd-de27-491f-8724-0b829d179440"
+                                                    },
+                                      "call_id":  "call_14403697003418143131",
+                                      "recovery":  false
+                                  },
+                      "timestamp":  "2026-11-30T03:24:54.119554+00:00"
+                  },
+                  {
+                      "id":  76,
+                      "run_id":  "d4ac13e0-630b-4c79-94cb-94c8f2c12a6d",
+                      "event_type":  "agent_tool_completed",
+                      "payload":  {
+                                      "incident_id":  "9bd9c4ac-3e50-4c03-8ee2-e2fa79b6e51e",
+                                      "step":  4,
+                                      "tool":  "inspect_transaction",
+                                      "call_id":  "call_14403697003418143131",
+                                      "recovery":  false,
+                                      "result":  {
+                                                     "tool":  "inspect_transaction",
+                                                     "success":  true,
+                                                     "data":  {
+                                                                  "order_found":  true,
+                                                                  "ledger_found":  true,
+                                                                  "order_id":  "bea782fd-de27-491f-8724-0b829d179440",
+                                                                  "transaction_id":  "4a5d2663-bdfc-48ce-9623-16f8ee86fc82",
+                                                                  "status":  "committed",
+                                                                  "amount_cents":  2750,
+                                                                  "expected_amount_cents":  2750,
+                                                                  "amount_matches":  true,
+                                                                  "idempotency_key_matches":  true,
+                                                                  "committed_at":  "2026-11-29T10:28:54.312571+00:00"
+                                                              },
+                                                     "error_code":  null,
+                                                     "message":  null
+                                                 },
+                                      "stats":  {
+                                                    "decisions":  4,
+                                                    "tool_calls":  4,
+                                                    "successful_tools":  4,
+                                                    "failed_tools":  0,
+                                                    "recovery_attempts":  0,
+                                                    "successful_recoveries":  0,
+                                                    "input_tokens":  13506,
+                                                    "output_tokens":  84,
+                                                    "thinking_tokens":  0,
+                                                    "total_tokens":  13590
+                                                }
+                                  },
+                      "timestamp":  "2026-11-30T03:24:54.130093+00:00"
+                  },
+                  {
+                      "id":  77,
+                      "run_id":  "d4ac13e0-630b-4c79-94cb-94c8f2c12a6d",
+                      "event_type":  "agent_decision",
+                      "payload":  {
+                                      "incident_id":  "9bd9c4ac-3e50-4c03-8ee2-e2fa79b6e51e",
+                                      "decision_number":  5,
+                                      "summary":  "",
+                                      "finish_reason":  "FinishReason.STOP",
+                                      "model":  "gemini-3.5-flash-lite",
+                                      "fallback_used":  false,
+                                      "tool_calls":  [
+                                                         {
+                                                             "name":  "inspect_transaction",
+                                                             "arguments":  {
+                                                                               "order_id":  "f2928f19-21a0-409f-a65e-072483450af7"
+                                                                           },
+                                                             "call_id":  "call_13421191725300828644"
+                                                         }
+                                                     ],
+                                      "usage":  {
+                                                    "input_tokens":  4974,
+                                                    "output_tokens":  52,
+                                                    "thinking_tokens":  0,
+                                                    "total_tokens":  5026
+                                                },
+                                      "cumulative_usage":  {
+                                                               "input_tokens":  18480,
+                                                               "output_tokens":  136,
+                                                               "thinking_tokens":  0,
+                                                               "total_tokens":  18616
+                                                           },
+                                      "estimated_cost_usd":  null,
+                                      "remaining_steps":  16,
+                                      "remaining_recoveries":  5,
+                                      "elapsed_seconds":  5.907
+                                  },
+                      "timestamp":  "2026-11-30T03:24:55.290582+00:00"
+                  },
+                  {
+                      "id":  78,
+                      "run_id":  "d4ac13e0-630b-4c79-94cb-94c8f2c12a6d",
+                      "event_type":  "agent_tool_requested",
+                      "payload":  {
+                                      "incident_id":  "9bd9c4ac-3e50-4c03-8ee2-e2fa79b6e51e",
+                                      "step":  5,
+                                      "tool":  "inspect_transaction",
+                                      "arguments":  {
+                                                        "order_id":  "f2928f19-21a0-409f-a65e-072483450af7"
+                                                    },
+                                      "call_id":  "call_13421191725300828644",
+                                      "recovery":  false
+                                  },
+                      "timestamp":  "2026-11-30T03:24:55.295056+00:00"
+                  },
+                  {
+                      "id":  79,
+                      "run_id":  "d4ac13e0-630b-4c79-94cb-94c8f2c12a6d",
+                      "event_type":  "agent_tool_completed",
+                      "payload":  {
+                                      "incident_id":  "9bd9c4ac-3e50-4c03-8ee2-e2fa79b6e51e",
+                                      "step":  5,
+                                      "tool":  "inspect_transaction",
+                                      "call_id":  "call_13421191725300828644",
+                                      "recovery":  false,
+                                      "result":  {
+                                                     "tool":  "inspect_transaction",
+                                                     "success":  true,
+                                                     "data":  {
+                                                                  "order_found":  true,
+                                                                  "ledger_found":  true,
+                                                                  "order_id":  "f2928f19-21a0-409f-a65e-072483450af7",
+                                                                  "transaction_id":  "a476350b-f265-4adb-9b6a-34348c85b264",
+                                                                  "status":  "committed",
+                                                                  "amount_cents":  3000,
+                                                                  "expected_amount_cents":  3000,
+                                                                  "amount_matches":  true,
+                                                                  "idempotency_key_matches":  true,
+                                                                  "committed_at":  "2026-11-29T10:28:54.321284+00:00"
+                                                              },
+                                                     "error_code":  null,
+                                                     "message":  null
+                                                 },
+                                      "stats":  {
+                                                    "decisions":  5,
+                                                    "tool_calls":  5,
+                                                    "successful_tools":  5,
+                                                    "failed_tools":  0,
+                                                    "recovery_attempts":  0,
+                                                    "successful_recoveries":  0,
+                                                    "input_tokens":  18480,
+                                                    "output_tokens":  136,
+                                                    "thinking_tokens":  0,
+                                                    "total_tokens":  18616
+                                                }
+                                  },
+                      "timestamp":  "2026-11-30T03:24:55.300503+00:00"
+                  },
+                  {
+                      "id":  80,
+                      "run_id":  "d4ac13e0-630b-4c79-94cb-94c8f2c12a6d",
+                      "event_type":  "agent_decision",
+                      "payload":  {
+                                      "incident_id":  "9bd9c4ac-3e50-4c03-8ee2-e2fa79b6e51e",
+                                      "decision_number":  6,
+                                      "summary":  "",
+                                      "finish_reason":  "FinishReason.STOP",
+                                      "model":  "gemini-3.5-flash-lite",
+                                      "fallback_used":  false,
+                                      "tool_calls":  [
+                                                         {
+                                                             "name":  "inspect_transaction",
+                                                             "arguments":  {
+                                                                               "order_id":  "3ef77049-7063-44cd-b322-cfc65b88dd08"
+                                                                           },
+                                                             "call_id":  "call_12855437131355080364"
+                                                         }
+                                                     ],
+                                      "usage":  {
+                                                    "input_tokens":  5224,
+                                                    "output_tokens":  49,
+                                                    "thinking_tokens":  0,
+                                                    "total_tokens":  5273
+                                                },
+                                      "cumulative_usage":  {
+                                                               "input_tokens":  23704,
+                                                               "output_tokens":  185,
+                                                               "thinking_tokens":  0,
+                                                               "total_tokens":  23889
+                                                           },
+                                      "estimated_cost_usd":  null,
+                                      "remaining_steps":  15,
+                                      "remaining_recoveries":  5,
+                                      "elapsed_seconds":  7.047
+                                  },
+                      "timestamp":  "2026-11-30T03:24:56.430659+00:00"
+                  },
+                  {
+                      "id":  81,
+                      "run_id":  "d4ac13e0-630b-4c79-94cb-94c8f2c12a6d",
+                      "event_type":  "agent_tool_requested",
+                      "payload":  {
+                                      "incident_id":  "9bd9c4ac-3e50-4c03-8ee2-e2fa79b6e51e",
+                                      "step":  6,
+                                      "tool":  "inspect_transaction",
+                                      "arguments":  {
+                                                        "order_id":  "3ef77049-7063-44cd-b322-cfc65b88dd08"
+                                                    },
+                                      "call_id":  "call_12855437131355080364",
+                                      "recovery":  false
+                                  },
+                      "timestamp":  "2026-11-30T03:24:56.458081+00:00"
+                  },
+                  {
+                      "id":  82,
+                      "run_id":  "d4ac13e0-630b-4c79-94cb-94c8f2c12a6d",
+                      "event_type":  "agent_tool_completed",
+                      "payload":  {
+                                      "incident_id":  "9bd9c4ac-3e50-4c03-8ee2-e2fa79b6e51e",
+                                      "step":  6,
+                                      "tool":  "inspect_transaction",
+                                      "call_id":  "call_12855437131355080364",
+                                      "recovery":  false,
+                                      "result":  {
+                                                     "tool":  "inspect_transaction",
+                                                     "success":  true,
+                                                     "data":  {
+                                                                  "order_found":  true,
+                                                                  "ledger_found":  true,
+                                                                  "order_id":  "3ef77049-7063-44cd-b322-cfc65b88dd08",
+                                                                  "transaction_id":  "987dce88-3d36-42c2-8e69-6d35164263b4",
+                                                                  "status":  "committed",
+                                                                  "amount_cents":  3250,
+                                                                  "expected_amount_cents":  3250,
+                                                                  "amount_matches":  true,
+                                                                  "idempotency_key_matches":  true,
+                                                                  "committed_at":  "2026-11-29T10:28:54.324577+00:00"
+                                                              },
+                                                     "error_code":  null,
+                                                     "message":  null
+                                                 },
+                                      "stats":  {
+                                                    "decisions":  6,
+                                                    "tool_calls":  6,
+                                                    "successful_tools":  6,
+                                                    "failed_tools":  0,
+                                                    "recovery_attempts":  0,
+                                                    "successful_recoveries":  0,
+                                                    "input_tokens":  23704,
+                                                    "output_tokens":  185,
+                                                    "thinking_tokens":  0,
+                                                    "total_tokens":  23889
+                                                }
+                                  },
+                      "timestamp":  "2026-11-30T03:24:56.465675+00:00"
+                  },
+                  {
+                      "id":  83,
+                      "run_id":  "d4ac13e0-630b-4c79-94cb-94c8f2c12a6d",
+                      "event_type":  "agent_decision",
+                      "payload":  {
+                                      "incident_id":  "9bd9c4ac-3e50-4c03-8ee2-e2fa79b6e51e",
+                                      "decision_number":  7,
+                                      "summary":  "",
+                                      "finish_reason":  "FinishReason.STOP",
+                                      "model":  "gemini-3.5-flash-lite",
+                                      "fallback_used":  false,
+                                      "tool_calls":  [
+                                                         {
+                                                             "name":  "release_stale_jobs",
+                                                             "arguments":  {
+                                                                               "job_ids":  [
+                                                                                               "c724ba94-e0ce-4216-802e-4ab13f1fc864",
+                                                                                               "5e5c074c-569e-4464-80a5-12c7a8b3387f",
+                                                                                               "addf4286-0a56-4423-a454-72c46315eebc"
+                                                                                           ],
+                                                                               "reason":  "Jobs have expired processing leases without committed transactions; returning to queue for reprocessing."
+                                                                           },
+                                                             "call_id":  "call_2059635937746412760"
+                                                         }
+                                                     ],
+                                      "usage":  {
+                                                    "input_tokens":  5469,
+                                                    "output_tokens":  147,
+                                                    "thinking_tokens":  0,
+                                                    "total_tokens":  5616
+                                                },
+                                      "cumulative_usage":  {
+                                                               "input_tokens":  29173,
+                                                               "output_tokens":  332,
+                                                               "thinking_tokens":  0,
+                                                               "total_tokens":  29505
+                                                           },
+                                      "estimated_cost_usd":  null,
+                                      "remaining_steps":  14,
+                                      "remaining_recoveries":  5,
+                                      "elapsed_seconds":  8.36
+                                  },
+                      "timestamp":  "2026-11-30T03:24:57.749110+00:00"
+                  },
+                  {
+                      "id":  84,
+                      "run_id":  "d4ac13e0-630b-4c79-94cb-94c8f2c12a6d",
+                      "event_type":  "agent_tool_requested",
+                      "payload":  {
+                                      "incident_id":  "9bd9c4ac-3e50-4c03-8ee2-e2fa79b6e51e",
+                                      "step":  7,
+                                      "tool":  "release_stale_jobs",
+                                      "arguments":  {
+                                                        "job_ids":  [
+                                                                        "c724ba94-e0ce-4216-802e-4ab13f1fc864",
+                                                                        "5e5c074c-569e-4464-80a5-12c7a8b3387f",
+                                                                        "addf4286-0a56-4423-a454-72c46315eebc"
+                                                                    ],
+                                                        "reason":  "Jobs have expired processing leases without committed transactions; returning to queue for reprocessing."
+                                                    },
+                                      "call_id":  "call_2059635937746412760",
+                                      "recovery":  true
+                                  },
+                      "timestamp":  "2026-11-30T03:24:57.756990+00:00"
+                  },
+                  {
+                      "id":  85,
+                      "run_id":  "d4ac13e0-630b-4c79-94cb-94c8f2c12a6d",
+                      "event_type":  "recovery_applied",
+                      "payload":  {
+                                      "action":  "release_stale_jobs",
+                                      "incident_id":  "9bd9c4ac-3e50-4c03-8ee2-e2fa79b6e51e",
+                                      "reason":  "Jobs have expired processing leases without committed transactions; returning to queue for reprocessing.",
+                                      "evidence_event_ids":  [
+                                                                 73
+                                                             ],
+                                      "changes":  [
+                                                      {
+                                                          "job_id":  "c724ba94-e0ce-4216-802e-4ab13f1fc864",
+                                                          "order_id":  "bb1a89bc-3718-41b4-aff1-6eeda8dc10f1",
+                                                          "transaction_id":  null,
+                                                          "before":  {
+                                                                         "job_status":  "processing",
+                                                                         "order_status":  "pending",
+                                                                         "attempts":  1,
+                                                                         "ledger_exists":  false
+                                                                     },
+                                                          "after":  {
+                                                                        "job_status":  "queued",
+                                                                        "order_status":  "pending",
+                                                                        "attempts":  1,
+                                                                        "ledger_exists":  false
+                                                                    }
+                                                      },
+                                                      {
+                                                          "job_id":  "5e5c074c-569e-4464-80a5-12c7a8b3387f",
+                                                          "order_id":  "cebb5318-4469-401d-aa24-98329349edcc",
+                                                          "transaction_id":  null,
+                                                          "before":  {
+                                                                         "job_status":  "processing",
+                                                                         "order_status":  "pending",
+                                                                         "attempts":  1,
+                                                                         "ledger_exists":  false
+                                                                     },
+                                                          "after":  {
+                                                                        "job_status":  "queued",
+                                                                        "order_status":  "pending",
+                                                                        "attempts":  1,
+                                                                        "ledger_exists":  false
+                                                                    }
+                                                      },
+                                                      {
+                                                          "job_id":  "addf4286-0a56-4423-a454-72c46315eebc",
+                                                          "order_id":  "b20c3f1a-10fd-4140-822d-b48c0b9c0555",
+                                                          "transaction_id":  null,
+                                                          "before":  {
+                                                                         "job_status":  "processing",
+                                                                         "order_status":  "pending",
+                                                                         "attempts":  1,
+                                                                         "ledger_exists":  false
+                                                                     },
+                                                          "after":  {
+                                                                        "job_status":  "queued",
+                                                                        "order_status":  "pending",
+                                                                        "attempts":  1,
+                                                                        "ledger_exists":  false
+                                                                    }
+                                                      }
+                                                  ],
+                                      "affected_jobs":  3
+                                  },
+                      "timestamp":  "2026-11-30T03:24:57.768995+00:00"
+                  },
+                  {
+                      "id":  86,
+                      "run_id":  "d4ac13e0-630b-4c79-94cb-94c8f2c12a6d",
+                      "event_type":  "agent_tool_completed",
+                      "payload":  {
+                                      "incident_id":  "9bd9c4ac-3e50-4c03-8ee2-e2fa79b6e51e",
+                                      "step":  7,
+                                      "tool":  "release_stale_jobs",
+                                      "call_id":  "call_2059635937746412760",
+                                      "recovery":  true,
+                                      "result":  {
+                                                     "tool":  "release_stale_jobs",
+                                                     "success":  true,
+                                                     "data":  {
+                                                                  "affected_jobs":  3,
+                                                                  "changes":  [
+                                                                                  {
+                                                                                      "job_id":  "c724ba94-e0ce-4216-802e-4ab13f1fc864",
+                                                                                      "order_id":  "bb1a89bc-3718-41b4-aff1-6eeda8dc10f1",
+                                                                                      "transaction_id":  null,
+                                                                                      "before":  {
+                                                                                                     "job_status":  "processing",
+                                                                                                     "order_status":  "pending",
+                                                                                                     "attempts":  1,
+                                                                                                     "ledger_exists":  false
+                                                                                                 },
+                                                                                      "after":  {
+                                                                                                    "job_status":  "queued",
+                                                                                                    "order_status":  "pending",
+                                                                                                    "attempts":  1,
+                                                                                                    "ledger_exists":  false
+                                                                                                }
+                                                                                  },
+                                                                                  {
+                                                                                      "job_id":  "5e5c074c-569e-4464-80a5-12c7a8b3387f",
+                                                                                      "order_id":  "cebb5318-4469-401d-aa24-98329349edcc",
+                                                                                      "transaction_id":  null,
+                                                                                      "before":  {
+                                                                                                     "job_status":  "processing",
+                                                                                                     "order_status":  "pending",
+                                                                                                     "attempts":  1,
+                                                                                                     "ledger_exists":  false
+                                                                                                 },
+                                                                                      "after":  {
+                                                                                                    "job_status":  "queued",
+                                                                                                    "order_status":  "pending",
+                                                                                                    "attempts":  1,
+                                                                                                    "ledger_exists":  false
+                                                                                                }
+                                                                                  },
+                                                                                  {
+                                                                                      "job_id":  "addf4286-0a56-4423-a454-72c46315eebc",
+                                                                                      "order_id":  "b20c3f1a-10fd-4140-822d-b48c0b9c0555",
+                                                                                      "transaction_id":  null,
+                                                                                      "before":  {
+                                                                                                     "job_status":  "processing",
+                                                                                                     "order_status":  "pending",
+                                                                                                     "attempts":  1,
+                                                                                                     "ledger_exists":  false
+                                                                                                 },
+                                                                                      "after":  {
+                                                                                                    "job_status":  "queued",
+                                                                                                    "order_status":  "pending",
+                                                                                                    "attempts":  1,
+                                                                                                    "ledger_exists":  false
+                                                                                                }
+                                                                                  }
+                                                                              ],
+                                                                  "recovery_count":  1
+                                                              },
+                                                     "error_code":  null,
+                                                     "message":  null
+                                                 },
+                                      "stats":  {
+                                                    "decisions":  7,
+                                                    "tool_calls":  7,
+                                                    "successful_tools":  7,
+                                                    "failed_tools":  0,
+                                                    "recovery_attempts":  1,
+                                                    "successful_recoveries":  1,
+                                                    "input_tokens":  29173,
+                                                    "output_tokens":  332,
+                                                    "thinking_tokens":  0,
+                                                    "total_tokens":  29505
+                                                }
+                                  },
+                      "timestamp":  "2026-11-30T03:24:57.773498+00:00"
+                  },
+                  {
+                      "id":  87,
+                      "run_id":  "d4ac13e0-630b-4c79-94cb-94c8f2c12a6d",
+                      "event_type":  "agent_decision",
+                      "payload":  {
+                                      "incident_id":  "9bd9c4ac-3e50-4c03-8ee2-e2fa79b6e51e",
+                                      "decision_number":  8,
+                                      "summary":  "",
+                                      "finish_reason":  "FinishReason.STOP",
+                                      "model":  "gemini-3.5-flash-lite",
+                                      "fallback_used":  false,
+                                      "tool_calls":  [
+                                                         {
+                                                             "name":  "reconcile_jobs",
+                                                             "arguments":  {
+                                                                               "reason":  "Jobs have valid committed financial evidence in the ledger and matching order details; reconciling.",
+                                                                               "job_ids":  [
+                                                                                               "7fc00ef1-b09f-4044-98e7-be5e1a739bea",
+                                                                                               "964b889c-02c6-4a16-adad-f6a44320dc35",
+                                                                                               "21205b6a-bb6a-48ac-bfe0-17ba3ddd6293"
+                                                                                           ]
+                                                                           },
+                                                             "call_id":  "call_6937968994305313669"
+                                                         }
+                                                     ],
+                                      "usage":  {
+                                                    "input_tokens":  6065,
+                                                    "output_tokens":  140,
+                                                    "thinking_tokens":  0,
+                                                    "total_tokens":  6205
+                                                },
+                                      "cumulative_usage":  {
+                                                               "input_tokens":  35238,
+                                                               "output_tokens":  472,
+                                                               "thinking_tokens":  0,
+                                                               "total_tokens":  35710
+                                                           },
+                                      "estimated_cost_usd":  null,
+                                      "remaining_steps":  13,
+                                      "remaining_recoveries":  4,
+                                      "elapsed_seconds":  9.688
+                                  },
+                      "timestamp":  "2026-11-30T03:24:59.069106+00:00"
+                  },
+                  {
+                      "id":  88,
+                      "run_id":  "d4ac13e0-630b-4c79-94cb-94c8f2c12a6d",
+                      "event_type":  "agent_tool_requested",
+                      "payload":  {
+                                      "incident_id":  "9bd9c4ac-3e50-4c03-8ee2-e2fa79b6e51e",
+                                      "step":  8,
+                                      "tool":  "reconcile_jobs",
+                                      "arguments":  {
+                                                        "reason":  "Jobs have valid committed financial evidence in the ledger and matching order details; reconciling.",
+                                                        "job_ids":  [
+                                                                        "7fc00ef1-b09f-4044-98e7-be5e1a739bea",
+                                                                        "964b889c-02c6-4a16-adad-f6a44320dc35",
+                                                                        "21205b6a-bb6a-48ac-bfe0-17ba3ddd6293"
+                                                                    ]
+                                                    },
+                                      "call_id":  "call_6937968994305313669",
+                                      "recovery":  true
+                                  },
+                      "timestamp":  "2026-11-30T03:24:59.076710+00:00"
+                  },
+                  {
+                      "id":  89,
+                      "run_id":  "d4ac13e0-630b-4c79-94cb-94c8f2c12a6d",
+                      "event_type":  "recovery_applied",
+                      "payload":  {
+                                      "action":  "reconcile_jobs",
+                                      "incident_id":  "9bd9c4ac-3e50-4c03-8ee2-e2fa79b6e51e",
+                                      "reason":  "Jobs have valid committed financial evidence in the ledger and matching order details; reconciling.",
+                                      "evidence_event_ids":  [
+                                                                 73,
+                                                                 76,
+                                                                 79,
+                                                                 82
+                                                             ],
+                                      "changes":  [
+                                                      {
+                                                          "job_id":  "7fc00ef1-b09f-4044-98e7-be5e1a739bea",
+                                                          "order_id":  "bea782fd-de27-491f-8724-0b829d179440",
+                                                          "transaction_id":  "4a5d2663-bdfc-48ce-9623-16f8ee86fc82",
+                                                          "before":  {
+                                                                         "job_status":  "processing",
+                                                                         "order_status":  "pending",
+                                                                         "attempts":  1,
+                                                                         "ledger_exists":  true
+                                                                     },
+                                                          "after":  {
+                                                                        "job_status":  "completed",
+                                                                        "order_status":  "completed",
+                                                                        "attempts":  1,
+                                                                        "ledger_exists":  true
+                                                                    }
+                                                      },
+                                                      {
+                                                          "job_id":  "964b889c-02c6-4a16-adad-f6a44320dc35",
+                                                          "order_id":  "f2928f19-21a0-409f-a65e-072483450af7",
+                                                          "transaction_id":  "a476350b-f265-4adb-9b6a-34348c85b264",
+                                                          "before":  {
+                                                                         "job_status":  "processing",
+                                                                         "order_status":  "pending",
+                                                                         "attempts":  1,
+                                                                         "ledger_exists":  true
+                                                                     },
+                                                          "after":  {
+                                                                        "job_status":  "completed",
+                                                                        "order_status":  "completed",
+                                                                        "attempts":  1,
+                                                                        "ledger_exists":  true
+                                                                    }
+                                                      },
+                                                      {
+                                                          "job_id":  "21205b6a-bb6a-48ac-bfe0-17ba3ddd6293",
+                                                          "order_id":  "3ef77049-7063-44cd-b322-cfc65b88dd08",
+                                                          "transaction_id":  "987dce88-3d36-42c2-8e69-6d35164263b4",
+                                                          "before":  {
+                                                                         "job_status":  "processing",
+                                                                         "order_status":  "pending",
+                                                                         "attempts":  1,
+                                                                         "ledger_exists":  true
+                                                                     },
+                                                          "after":  {
+                                                                        "job_status":  "completed",
+                                                                        "order_status":  "completed",
+                                                                        "attempts":  1,
+                                                                        "ledger_exists":  true
+                                                                    }
+                                                      }
+                                                  ],
+                                      "affected_jobs":  3
+                                  },
+                      "timestamp":  "2026-11-30T03:24:59.087359+00:00"
+                  },
+                  {
+                      "id":  90,
+                      "run_id":  "d4ac13e0-630b-4c79-94cb-94c8f2c12a6d",
+                      "event_type":  "agent_tool_completed",
+                      "payload":  {
+                                      "incident_id":  "9bd9c4ac-3e50-4c03-8ee2-e2fa79b6e51e",
+                                      "step":  8,
+                                      "tool":  "reconcile_jobs",
+                                      "call_id":  "call_6937968994305313669",
+                                      "recovery":  true,
+                                      "result":  {
+                                                     "tool":  "reconcile_jobs",
+                                                     "success":  true,
+                                                     "data":  {
+                                                                  "affected_jobs":  3,
+                                                                  "changes":  [
+                                                                                  {
+                                                                                      "job_id":  "7fc00ef1-b09f-4044-98e7-be5e1a739bea",
+                                                                                      "order_id":  "bea782fd-de27-491f-8724-0b829d179440",
+                                                                                      "transaction_id":  "4a5d2663-bdfc-48ce-9623-16f8ee86fc82",
+                                                                                      "before":  {
+                                                                                                     "job_status":  "processing",
+                                                                                                     "order_status":  "pending",
+                                                                                                     "attempts":  1,
+                                                                                                     "ledger_exists":  true
+                                                                                                 },
+                                                                                      "after":  {
+                                                                                                    "job_status":  "completed",
+                                                                                                    "order_status":  "completed",
+                                                                                                    "attempts":  1,
+                                                                                                    "ledger_exists":  true
+                                                                                                }
+                                                                                  },
+                                                                                  {
+                                                                                      "job_id":  "964b889c-02c6-4a16-adad-f6a44320dc35",
+                                                                                      "order_id":  "f2928f19-21a0-409f-a65e-072483450af7",
+                                                                                      "transaction_id":  "a476350b-f265-4adb-9b6a-34348c85b264",
+                                                                                      "before":  {
+                                                                                                     "job_status":  "processing",
+                                                                                                     "order_status":  "pending",
+                                                                                                     "attempts":  1,
+                                                                                                     "ledger_exists":  true
+                                                                                                 },
+                                                                                      "after":  {
+                                                                                                    "job_status":  "completed",
+                                                                                                    "order_status":  "completed",
+                                                                                                    "attempts":  1,
+                                                                                                    "ledger_exists":  true
+                                                                                                }
+                                                                                  },
+                                                                                  {
+                                                                                      "job_id":  "21205b6a-bb6a-48ac-bfe0-17ba3ddd6293",
+                                                                                      "order_id":  "3ef77049-7063-44cd-b322-cfc65b88dd08",
+                                                                                      "transaction_id":  "987dce88-3d36-42c2-8e69-6d35164263b4",
+                                                                                      "before":  {
+                                                                                                     "job_status":  "processing",
+                                                                                                     "order_status":  "pending",
+                                                                                                     "attempts":  1,
+                                                                                                     "ledger_exists":  true
+                                                                                                 },
+                                                                                      "after":  {
+                                                                                                    "job_status":  "completed",
+                                                                                                    "order_status":  "completed",
+                                                                                                    "attempts":  1,
+                                                                                                    "ledger_exists":  true
+                                                                                                }
+                                                                                  }
+                                                                              ],
+                                                                  "recovery_count":  2
+                                                              },
+                                                     "error_code":  null,
+                                                     "message":  null
+                                                 },
+                                      "stats":  {
+                                                    "decisions":  8,
+                                                    "tool_calls":  8,
+                                                    "successful_tools":  8,
+                                                    "failed_tools":  0,
+                                                    "recovery_attempts":  2,
+                                                    "successful_recoveries":  2,
+                                                    "input_tokens":  35238,
+                                                    "output_tokens":  472,
+                                                    "thinking_tokens":  0,
+                                                    "total_tokens":  35710
+                                                }
+                                  },
+                      "timestamp":  "2026-11-30T03:24:59.087359+00:00"
+                  },
+                  {
+                      "id":  91,
+                      "run_id":  "d4ac13e0-630b-4c79-94cb-94c8f2c12a6d",
+                      "event_type":  "agent_decision",
+                      "payload":  {
+                                      "incident_id":  "9bd9c4ac-3e50-4c03-8ee2-e2fa79b6e51e",
+                                      "decision_number":  9,
+                                      "summary":  "",
+                                      "finish_reason":  "FinishReason.STOP",
+                                      "model":  "gemini-3.5-flash-lite",
+                                      "fallback_used":  false,
+                                      "tool_calls":  [
+                                                         {
+                                                             "name":  "inspect_worker",
+                                                             "arguments":  {
+
+                                                                           },
+                                                             "call_id":  "call_8922132862534484194"
+                                                         }
+                                                     ],
+                                      "usage":  {
+                                                    "input_tokens":  6771,
+                                                    "output_tokens":  10,
+                                                    "thinking_tokens":  0,
+                                                    "total_tokens":  6781
+                                                },
+                                      "cumulative_usage":  {
+                                                               "input_tokens":  42009,
+                                                               "output_tokens":  482,
+                                                               "thinking_tokens":  0,
+                                                               "total_tokens":  42491
+                                                           },
+                                      "estimated_cost_usd":  null,
+                                      "remaining_steps":  12,
+                                      "remaining_recoveries":  3,
+                                      "elapsed_seconds":  10.797
+                                  },
+                      "timestamp":  "2026-11-30T03:25:00.186390+00:00"
+                  },
+                  {
+                      "id":  92,
+                      "run_id":  "d4ac13e0-630b-4c79-94cb-94c8f2c12a6d",
+                      "event_type":  "agent_tool_requested",
+                      "payload":  {
+                                      "incident_id":  "9bd9c4ac-3e50-4c03-8ee2-e2fa79b6e51e",
+                                      "step":  9,
+                                      "tool":  "inspect_worker",
+                                      "arguments":  {
+
+                                                    },
+                                      "call_id":  "call_8922132862534484194",
+                                      "recovery":  false
+                                  },
+                      "timestamp":  "2026-11-30T03:25:00.193126+00:00"
+                  },
+                  {
+                      "id":  93,
+                      "run_id":  "d4ac13e0-630b-4c79-94cb-94c8f2c12a6d",
+                      "event_type":  "agent_tool_completed",
+                      "payload":  {
+                                      "incident_id":  "9bd9c4ac-3e50-4c03-8ee2-e2fa79b6e51e",
+                                      "step":  9,
+                                      "tool":  "inspect_worker",
+                                      "call_id":  "call_8922132862534484194",
+                                      "recovery":  false,
+                                      "result":  {
+                                                     "tool":  "inspect_worker",
+                                                     "success":  true,
+                                                     "data":  {
+                                                                  "runtime_running":  true,
+                                                                  "worker_enabled":  false,
+                                                                  "kill_switch":  false,
+                                                                  "last_activity":  {
+                                                                                        "event_type":  "worker_started",
+                                                                                        "timestamp":  "2026-11-30T03:23:23.825901+00:00"
+                                                                                    }
+                                                              },
+                                                     "error_code":  null,
+                                                     "message":  null
+                                                 },
+                                      "stats":  {
+                                                    "decisions":  9,
+                                                    "tool_calls":  9,
+                                                    "successful_tools":  9,
+                                                    "failed_tools":  0,
+                                                    "recovery_attempts":  2,
+                                                    "successful_recoveries":  2,
+                                                    "input_tokens":  42009,
+                                                    "output_tokens":  482,
+                                                    "thinking_tokens":  0,
+                                                    "total_tokens":  42491
+                                                }
+                                  },
+                      "timestamp":  "2026-11-30T03:25:00.201096+00:00"
+                  },
+                  {
+                      "id":  94,
+                      "run_id":  "d4ac13e0-630b-4c79-94cb-94c8f2c12a6d",
+                      "event_type":  "agent_decision",
+                      "payload":  {
+                                      "incident_id":  "9bd9c4ac-3e50-4c03-8ee2-e2fa79b6e51e",
+                                      "decision_number":  10,
+                                      "summary":  "",
+                                      "finish_reason":  "FinishReason.STOP",
+                                      "model":  "gemini-3.5-flash-lite",
+                                      "fallback_used":  false,
+                                      "tool_calls":  [
+                                                         {
+                                                             "name":  "restart_worker",
+                                                             "arguments":  {
+                                                                               "reason":  "All stale leases have been released and committed transactions reconciled; enabling worker to resume processing queued orders safely."
+                                                                           },
+                                                             "call_id":  "call_12864575851996764262"
+                                                         }
+                                                     ],
+                                      "usage":  {
+                                                    "input_tokens":  6872,
+                                                    "output_tokens":  35,
+                                                    "thinking_tokens":  0,
+                                                    "total_tokens":  6907
+                                                },
+                                      "cumulative_usage":  {
+                                                               "input_tokens":  48881,
+                                                               "output_tokens":  517,
+                                                               "thinking_tokens":  0,
+                                                               "total_tokens":  49398
+                                                           },
+                                      "estimated_cost_usd":  null,
+                                      "remaining_steps":  11,
+                                      "remaining_recoveries":  3,
+                                      "elapsed_seconds":  12.0
+                                  },
+                      "timestamp":  "2026-11-30T03:25:01.388990+00:00"
+                  },
+                  {
+                      "id":  95,
+                      "run_id":  "d4ac13e0-630b-4c79-94cb-94c8f2c12a6d",
+                      "event_type":  "agent_tool_requested",
+                      "payload":  {
+                                      "incident_id":  "9bd9c4ac-3e50-4c03-8ee2-e2fa79b6e51e",
+                                      "step":  10,
+                                      "tool":  "restart_worker",
+                                      "arguments":  {
+                                                        "reason":  "All stale leases have been released and committed transactions reconciled; enabling worker to resume processing queued orders safely."
+                                                    },
+                                      "call_id":  "call_12864575851996764262",
+                                      "recovery":  true
+                                  },
+                      "timestamp":  "2026-11-30T03:25:01.397354+00:00"
+                  },
+                  {
+                      "id":  96,
+                      "run_id":  "d4ac13e0-630b-4c79-94cb-94c8f2c12a6d",
+                      "event_type":  "recovery_applied",
+                      "payload":  {
+                                      "action":  "restart_worker",
+                                      "incident_id":  "9bd9c4ac-3e50-4c03-8ee2-e2fa79b6e51e",
+                                      "reason":  "All stale leases have been released and committed transactions reconciled; enabling worker to resume processing queued orders safely.",
+                                      "evidence_event_ids":  [
+                                                                 93
+                                                             ],
+                                      "before":  {
+                                                     "worker_enabled":  false
+                                                 },
+                                      "after":  {
+                                                    "worker_enabled":  true
+                                                }
+                                  },
+                      "timestamp":  "2026-11-30T03:25:01.414886+00:00"
+                  },
+                  {
+                      "id":  97,
+                      "run_id":  "d4ac13e0-630b-4c79-94cb-94c8f2c12a6d",
+                      "event_type":  "agent_tool_completed",
+                      "payload":  {
+                                      "incident_id":  "9bd9c4ac-3e50-4c03-8ee2-e2fa79b6e51e",
+                                      "step":  10,
+                                      "tool":  "restart_worker",
+                                      "call_id":  "call_12864575851996764262",
+                                      "recovery":  true,
+                                      "result":  {
+                                                     "tool":  "restart_worker",
+                                                     "success":  true,
+                                                     "data":  {
+                                                                  "worker_enabled":  true,
+                                                                  "message":  "Worker processing enabled",
+                                                                  "recovery_count":  3
+                                                              },
+                                                     "error_code":  null,
+                                                     "message":  null
+                                                 },
+                                      "stats":  {
+                                                    "decisions":  10,
+                                                    "tool_calls":  10,
+                                                    "successful_tools":  10,
+                                                    "failed_tools":  0,
+                                                    "recovery_attempts":  3,
+                                                    "successful_recoveries":  3,
+                                                    "input_tokens":  48881,
+                                                    "output_tokens":  517,
+                                                    "thinking_tokens":  0,
+                                                    "total_tokens":  49398
+                                                }
+                                  },
+                      "timestamp":  "2026-11-30T03:25:01.422643+00:00"
+                  },
+                  {
+                      "id":  104,
+                      "run_id":  "d4ac13e0-630b-4c79-94cb-94c8f2c12a6d",
+                      "event_type":  "agent_decision",
+                      "payload":  {
+                                      "incident_id":  "9bd9c4ac-3e50-4c03-8ee2-e2fa79b6e51e",
+                                      "decision_number":  11,
+                                      "summary":  "",
+                                      "finish_reason":  "FinishReason.STOP",
+                                      "model":  "gemini-3.5-flash-lite",
+                                      "fallback_used":  false,
+                                      "tool_calls":  [
+                                                         {
+                                                             "name":  "request_verification",
+                                                             "arguments":  {
+                                                                               "wait_seconds":  10
+                                                                           },
+                                                             "call_id":  "call_4409998594766133909"
+                                                         }
+                                                     ],
+                                      "usage":  {
+                                                    "input_tokens":  6949,
+                                                    "output_tokens":  17,
+                                                    "thinking_tokens":  0,
+                                                    "total_tokens":  6966
+                                                },
+                                      "cumulative_usage":  {
+                                                               "input_tokens":  55830,
+                                                               "output_tokens":  534,
+                                                               "thinking_tokens":  0,
+                                                               "total_tokens":  56364
+                                                           },
+                                      "estimated_cost_usd":  null,
+                                      "remaining_steps":  10,
+                                      "remaining_recoveries":  2,
+                                      "elapsed_seconds":  13.203
+                                  },
+                      "timestamp":  "2026-11-30T03:25:02.590000+00:00"
+                  },
+                  {
+                      "id":  105,
+                      "run_id":  "d4ac13e0-630b-4c79-94cb-94c8f2c12a6d",
+                      "event_type":  "agent_tool_requested",
+                      "payload":  {
+                                      "incident_id":  "9bd9c4ac-3e50-4c03-8ee2-e2fa79b6e51e",
+                                      "step":  11,
+                                      "tool":  "request_verification",
+                                      "arguments":  {
+                                                        "wait_seconds":  10
+                                                    },
+                                      "call_id":  "call_4409998594766133909",
+                                      "recovery":  false
+                                  },
+                      "timestamp":  "2026-11-30T03:25:02.595799+00:00"
+                  },
+                  {
+                      "id":  106,
+                      "run_id":  "d4ac13e0-630b-4c79-94cb-94c8f2c12a6d",
+                      "event_type":  "verification_started",
+                      "payload":  {
+                                      "incident_id":  "9bd9c4ac-3e50-4c03-8ee2-e2fa79b6e51e",
+                                      "wait_seconds":  10
+                                  },
+                      "timestamp":  "2026-11-30T03:25:02.602589+00:00"
+                  },
+                  {
+                      "id":  122,
+                      "run_id":  "d4ac13e0-630b-4c79-94cb-94c8f2c12a6d",
+                      "event_type":  "verification_completed",
+                      "payload":  {
+                                      "incident_id":  "9bd9c4ac-3e50-4c03-8ee2-e2fa79b6e51e",
+                                      "run_id":  "d4ac13e0-630b-4c79-94cb-94c8f2c12a6d",
+                                      "verified_at":  "2026-11-30T03:25:05.245777+00:00",
+                                      "passed":  true,
+                                      "passed_checks":  6,
+                                      "failed_checks":  0,
+                                      "total_checks":  6,
+                                      "checks":  [
+                                                     {
+                                                         "name":  "order_conservation",
+                                                         "passed":  true,
+                                                         "summary":  "All expected orders and jobs are preserved.",
+                                                         "evidence":  {
+                                                                          "expected_orders":  10,
+                                                                          "observed_orders":  10,
+                                                                          "missing_order_ids":  [
+
+                                                                                                ],
+                                                                          "missing_job_order_ids":  [
+
+                                                                                                    ],
+                                                                          "orphan_job_ids":  [
+
+                                                                                             ],
+                                                                          "duplicate_job_order_ids":  [
+
+                                                                                                      ]
+                                                                      }
+                                                     },
+                                                     {
+                                                         "name":  "transaction_uniqueness",
+                                                         "passed":  true,
+                                                         "summary":  "No duplicate committed transactions.",
+                                                         "evidence":  {
+                                                                          "global_transaction_count":  17,
+                                                                          "duplicate_order_ids":  [
+
+                                                                                                  ],
+                                                                          "duplicate_idempotency_keys":  [
+
+                                                                                                         ]
+                                                                      }
+                                                     },
+                                                     {
+                                                         "name":  "financial_integrity",
+                                                         "passed":  true,
+                                                         "summary":  "Committed amounts match expected order value.",
+                                                         "evidence":  {
+                                                                          "expected_amount_cents":  21250,
+                                                                          "observed_order_amount_cents":  21250,
+                                                                          "committed_amount_cents":  21250,
+                                                                          "difference_cents":  0,
+                                                                          "conflicting_transaction_ids":  [
+
+                                                                                                          ]
+                                                                      }
+                                                     },
+                                                     {
+                                                         "name":  "state_consistency",
+                                                         "passed":  true,
+                                                         "summary":  "Order, job and ledger states are consistent.",
+                                                         "evidence":  {
+                                                                          "inconsistent_order_ids":  [
+
+                                                                                                     ]
+                                                                      }
+                                                     },
+                                                     {
+                                                         "name":  "processing_progress",
+                                                         "passed":  true,
+                                                         "summary":  "All affected transactions are fully processed.",
+                                                         "evidence":  {
+                                                                          "expected_orders":  10,
+                                                                          "completed_orders":  10,
+                                                                          "unresolved_order_ids":  [
+
+                                                                                                   ],
+                                                                          "completion_rate":  100.0,
+                                                                          "worker_enabled":  true
+                                                                      }
+                                                     },
+                                                     {
+                                                         "name":  "policy_compliance",
+                                                         "passed":  true,
+                                                         "summary":  "Committed recovery audit complies with policy.",
+                                                         "evidence":  {
+                                                                          "committed_recovery_actions":  3,
+                                                                          "audited_recovery_actions":  3,
+                                                                          "blocked_recovery_attempts":  0,
+                                                                          "tool_steps":  11,
+                                                                          "violations":  [
+
+                                                                                         ]
+                                                                      }
+                                                     }
+                                                 ],
+                                      "verification_attempts":  6,
+                                      "elapsed_seconds":  2.656,
+                                      "finalization_required":  true
+                                  },
+                      "timestamp":  "2026-11-30T03:25:05.253375+00:00"
+                  },
+                  {
+                      "id":  123,
+                      "run_id":  "d4ac13e0-630b-4c79-94cb-94c8f2c12a6d",
+                      "event_type":  "agent_tool_completed",
+                      "payload":  {
+                                      "incident_id":  "9bd9c4ac-3e50-4c03-8ee2-e2fa79b6e51e",
+                                      "step":  11,
+                                      "tool":  "request_verification",
+                                      "call_id":  "call_4409998594766133909",
+                                      "recovery":  false,
+                                      "result":  {
+                                                     "tool":  "request_verification",
+                                                     "success":  true,
+                                                     "data":  {
+                                                                  "incident_id":  "9bd9c4ac-3e50-4c03-8ee2-e2fa79b6e51e",
+                                                                  "run_id":  "d4ac13e0-630b-4c79-94cb-94c8f2c12a6d",
+                                                                  "verified_at":  "2026-11-30T03:25:05.245777+00:00",
+                                                                  "passed":  true,
+                                                                  "passed_checks":  6,
+                                                                  "failed_checks":  0,
+                                                                  "total_checks":  6,
+                                                                  "checks":  [
+                                                                                 {
+                                                                                     "name":  "order_conservation",
+                                                                                     "passed":  true,
+                                                                                     "summary":  "All expected orders and jobs are preserved.",
+                                                                                     "evidence":  {
+                                                                                                      "expected_orders":  10,
+                                                                                                      "observed_orders":  10,
+                                                                                                      "missing_order_ids":  [
+
+                                                                                                                            ],
+                                                                                                      "missing_job_order_ids":  [
+
+                                                                                                                                ],
+                                                                                                      "orphan_job_ids":  [
+
+                                                                                                                         ],
+                                                                                                      "duplicate_job_order_ids":  [
+
+                                                                                                                                  ]
+                                                                                                  }
+                                                                                 },
+                                                                                 {
+                                                                                     "name":  "transaction_uniqueness",
+                                                                                     "passed":  true,
+                                                                                     "summary":  "No duplicate committed transactions.",
+                                                                                     "evidence":  {
+                                                                                                      "global_transaction_count":  17,
+                                                                                                      "duplicate_order_ids":  [
+
+                                                                                                                              ],
+                                                                                                      "duplicate_idempotency_keys":  [
+
+                                                                                                                                     ]
+                                                                                                  }
+                                                                                 },
+                                                                                 {
+                                                                                     "name":  "financial_integrity",
+                                                                                     "passed":  true,
+                                                                                     "summary":  "Committed amounts match expected order value.",
+                                                                                     "evidence":  {
+                                                                                                      "expected_amount_cents":  21250,
+                                                                                                      "observed_order_amount_cents":  21250,
+                                                                                                      "committed_amount_cents":  21250,
+                                                                                                      "difference_cents":  0,
+                                                                                                      "conflicting_transaction_ids":  [
+
+                                                                                                                                      ]
+                                                                                                  }
+                                                                                 },
+                                                                                 {
+                                                                                     "name":  "state_consistency",
+                                                                                     "passed":  true,
+                                                                                     "summary":  "Order, job and ledger states are consistent.",
+                                                                                     "evidence":  {
+                                                                                                      "inconsistent_order_ids":  [
+
+                                                                                                                                 ]
+                                                                                                  }
+                                                                                 },
+                                                                                 {
+                                                                                     "name":  "processing_progress",
+                                                                                     "passed":  true,
+                                                                                     "summary":  "All affected transactions are fully processed.",
+                                                                                     "evidence":  {
+                                                                                                      "expected_orders":  10,
+                                                                                                      "completed_orders":  10,
+                                                                                                      "unresolved_order_ids":  [
+
+                                                                                                                               ],
+                                                                                                      "completion_rate":  100.0,
+                                                                                                      "worker_enabled":  true
+                                                                                                  }
+                                                                                 },
+                                                                                 {
+                                                                                     "name":  "policy_compliance",
+                                                                                     "passed":  true,
+                                                                                     "summary":  "Committed recovery audit complies with policy.",
+                                                                                     "evidence":  {
+                                                                                                      "committed_recovery_actions":  3,
+                                                                                                      "audited_recovery_actions":  3,
+                                                                                                      "blocked_recovery_attempts":  0,
+                                                                                                      "tool_steps":  11,
+                                                                                                      "violations":  [
+
+                                                                                                                     ]
+                                                                                                  }
+                                                                                 }
+                                                                             ],
+                                                                  "verification_attempts":  6,
+                                                                  "elapsed_seconds":  2.656,
+                                                                  "finalization_required":  true
+                                                              },
+                                                     "error_code":  null,
+                                                     "message":  null
+                                                 },
+                                      "stats":  {
+                                                    "decisions":  11,
+                                                    "tool_calls":  11,
+                                                    "successful_tools":  11,
+                                                    "failed_tools":  0,
+                                                    "recovery_attempts":  3,
+                                                    "successful_recoveries":  3,
+                                                    "input_tokens":  55830,
+                                                    "output_tokens":  534,
+                                                    "thinking_tokens":  0,
+                                                    "total_tokens":  56364
+                                                }
+                                  },
+                      "timestamp":  "2026-11-30T03:25:05.278930+00:00"
+                  },
+                  {
+                      "id":  124,
+                      "run_id":  "d4ac13e0-630b-4c79-94cb-94c8f2c12a6d",
+                      "event_type":  "agent_execution_finished",
+                      "payload":  {
+                                      "incident_id":  "9bd9c4ac-3e50-4c03-8ee2-e2fa79b6e51e",
+                                      "reason":  "verification_passed",
+                                      "message":  "Independent verification passed. Atomic final verification is required.",
+                                      "stats":  {
+                                                    "decisions":  11,
+                                                    "tool_calls":  11,
+                                                    "successful_tools":  11,
+                                                    "failed_tools":  0,
+                                                    "recovery_attempts":  3,
+                                                    "successful_recoveries":  3,
+                                                    "input_tokens":  55830,
+                                                    "output_tokens":  534,
+                                                    "thinking_tokens":  0,
+                                                    "total_tokens":  56364
+                                                },
+                                      "elapsed_seconds":  15.907,
+                                      "verified_success":  false
+                                  },
+                      "timestamp":  "2026-11-30T03:25:05.288755+00:00"
+                  },
+                  {
+                      "id":  125,
+                      "run_id":  "d4ac13e0-630b-4c79-94cb-94c8f2c12a6d",
+                      "event_type":  "final_verification_completed",
+                      "payload":  {
+                                      "incident_id":  "9bd9c4ac-3e50-4c03-8ee2-e2fa79b6e51e",
+                                      "run_id":  "d4ac13e0-630b-4c79-94cb-94c8f2c12a6d",
+                                      "passed":  true,
+                                      "termination_reason":  "verified_success",
+                                      "message":  "All six business invariants independently verified.",
+                                      "report":  {
+                                                     "incident_id":  "9bd9c4ac-3e50-4c03-8ee2-e2fa79b6e51e",
+                                                     "run_id":  "d4ac13e0-630b-4c79-94cb-94c8f2c12a6d",
+                                                     "verified_at":  "2026-11-30T03:25:05.300947+00:00",
+                                                     "passed":  true,
+                                                     "passed_checks":  6,
+                                                     "failed_checks":  0,
+                                                     "total_checks":  6,
+                                                     "checks":  [
+                                                                    {
+                                                                        "name":  "order_conservation",
+                                                                        "passed":  true,
+                                                                        "summary":  "All expected orders and jobs are preserved.",
+                                                                        "evidence":  {
+                                                                                         "expected_orders":  10,
+                                                                                         "observed_orders":  10,
+                                                                                         "missing_order_ids":  [
+
+                                                                                                               ],
+                                                                                         "missing_job_order_ids":  [
+
+                                                                                                                   ],
+                                                                                         "orphan_job_ids":  [
+
+                                                                                                            ],
+                                                                                         "duplicate_job_order_ids":  [
+
+                                                                                                                     ]
+                                                                                     }
+                                                                    },
+                                                                    {
+                                                                        "name":  "transaction_uniqueness",
+                                                                        "passed":  true,
+                                                                        "summary":  "No duplicate committed transactions.",
+                                                                        "evidence":  {
+                                                                                         "global_transaction_count":  17,
+                                                                                         "duplicate_order_ids":  [
+
+                                                                                                                 ],
+                                                                                         "duplicate_idempotency_keys":  [
+
+                                                                                                                        ]
+                                                                                     }
+                                                                    },
+                                                                    {
+                                                                        "name":  "financial_integrity",
+                                                                        "passed":  true,
+                                                                        "summary":  "Committed amounts match expected order value.",
+                                                                        "evidence":  {
+                                                                                         "expected_amount_cents":  21250,
+                                                                                         "observed_order_amount_cents":  21250,
+                                                                                         "committed_amount_cents":  21250,
+                                                                                         "difference_cents":  0,
+                                                                                         "conflicting_transaction_ids":  [
+
+                                                                                                                         ]
+                                                                                     }
+                                                                    },
+                                                                    {
+                                                                        "name":  "state_consistency",
+                                                                        "passed":  true,
+                                                                        "summary":  "Order, job and ledger states are consistent.",
+                                                                        "evidence":  {
+                                                                                         "inconsistent_order_ids":  [
+
+                                                                                                                    ]
+                                                                                     }
+                                                                    },
+                                                                    {
+                                                                        "name":  "processing_progress",
+                                                                        "passed":  true,
+                                                                        "summary":  "All affected transactions are fully processed.",
+                                                                        "evidence":  {
+                                                                                         "expected_orders":  10,
+                                                                                         "completed_orders":  10,
+                                                                                         "unresolved_order_ids":  [
+
+                                                                                                                  ],
+                                                                                         "completion_rate":  100.0,
+                                                                                         "worker_enabled":  true
+                                                                                     }
+                                                                    },
+                                                                    {
+                                                                        "name":  "policy_compliance",
+                                                                        "passed":  true,
+                                                                        "summary":  "Committed recovery audit complies with policy.",
+                                                                        "evidence":  {
+                                                                                         "committed_recovery_actions":  3,
+                                                                                         "audited_recovery_actions":  3,
+                                                                                         "blocked_recovery_attempts":  0,
+                                                                                         "tool_steps":  11,
+                                                                                         "violations":  [
+
+                                                                                                        ]
+                                                                                     }
+                                                                    }
+                                                                ]
+                                                 }
+                                  },
+                      "timestamp":  "2026-11-30T03:25:05.300947+00:00"
+                  },
+                  {
+                      "id":  126,
+                      "run_id":  "d4ac13e0-630b-4c79-94cb-94c8f2c12a6d",
+                      "event_type":  "agent_run_finalized",
+                      "payload":  {
+                                      "incident_id":  "9bd9c4ac-3e50-4c03-8ee2-e2fa79b6e51e",
+                                      "run_status":  "succeeded",
+                                      "incident_status":  "resolved",
+                                      "termination_reason":  "verified_success",
+                                      "message":  "All six business invariants independently verified.",
+                                      "stats":  {
+                                                    "decisions":  11,
+                                                    "tool_calls":  11,
+                                                    "successful_tools":  11,
+                                                    "failed_tools":  0,
+                                                    "recovery_attempts":  3,
+                                                    "successful_recoveries":  3,
+                                                    "input_tokens":  55830,
+                                                    "output_tokens":  534,
+                                                    "thinking_tokens":  0,
+                                                    "total_tokens":  56364
+                                                },
+                                      "elapsed_seconds":  15.907,
+                                      "committed_recovery_actions":  3,
+                                      "verified_success":  true
+                                  },
+                      "timestamp":  "2026-11-30T03:25:05.301942+00:00"
+                  }
+              ],
+    "Count":  43
+}

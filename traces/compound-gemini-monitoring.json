@@ -1,0 +1,151 @@
+﻿{
+    "run":  {
+                "id":  "d4ac13e0-630b-4c79-94cb-94c8f2c12a6d",
+                "incident_id":  "9bd9c4ac-3e50-4c03-8ee2-e2fa79b6e51e",
+                "status":  "succeeded",
+                "step_count":  11,
+                "recovery_count":  3,
+                "started_at":  "2026-11-30T03:24:49.111961+00:00",
+                "finished_at":  "2026-11-30T03:25:05.301942+00:00"
+            },
+    "phase":  "succeeded",
+    "current_tool":  null,
+    "last_tool":  {
+                      "step":  11,
+                      "name":  "request_verification",
+                      "success":  true,
+                      "result":  {
+                                     "tool":  "request_verification",
+                                     "success":  true,
+                                     "data":  {
+                                                  "incident_id":  "9bd9c4ac-3e50-4c03-8ee2-e2fa79b6e51e",
+                                                  "run_id":  "d4ac13e0-630b-4c79-94cb-94c8f2c12a6d",
+                                                  "verified_at":  "2026-11-30T03:25:05.245777+00:00",
+                                                  "passed":  true,
+                                                  "passed_checks":  6,
+                                                  "failed_checks":  0,
+                                                  "total_checks":  6,
+                                                  "checks":  [
+                                                                 {
+                                                                     "name":  "order_conservation",
+                                                                     "passed":  true,
+                                                                     "summary":  "All expected orders and jobs are preserved.",
+                                                                     "evidence":  {
+                                                                                      "expected_orders":  10,
+                                                                                      "observed_orders":  10,
+                                                                                      "missing_order_ids":  [
+
+                                                                                                            ],
+                                                                                      "missing_job_order_ids":  [
+
+                                                                                                                ],
+                                                                                      "orphan_job_ids":  [
+
+                                                                                                         ],
+                                                                                      "duplicate_job_order_ids":  [
+
+                                                                                                                  ]
+                                                                                  }
+                                                                 },
+                                                                 {
+                                                                     "name":  "transaction_uniqueness",
+                                                                     "passed":  true,
+                                                                     "summary":  "No duplicate committed transactions.",
+                                                                     "evidence":  {
+                                                                                      "global_transaction_count":  17,
+                                                                                      "duplicate_order_ids":  [
+
+                                                                                                              ],
+                                                                                      "duplicate_idempotency_keys":  [
+
+                                                                                                                     ]
+                                                                                  }
+                                                                 },
+                                                                 {
+                                                                     "name":  "financial_integrity",
+                                                                     "passed":  true,
+                                                                     "summary":  "Committed amounts match expected order value.",
+                                                                     "evidence":  {
+                                                                                      "expected_amount_cents":  21250,
+                                                                                      "observed_order_amount_cents":  21250,
+                                                                                      "committed_amount_cents":  21250,
+                                                                                      "difference_cents":  0,
+                                                                                      "conflicting_transaction_ids":  [
+
+                                                                                                                      ]
+                                                                                  }
+                                                                 },
+                                                                 {
+                                                                     "name":  "state_consistency",
+                                                                     "passed":  true,
+                                                                     "summary":  "Order, job and ledger states are consistent.",
+                                                                     "evidence":  {
+                                                                                      "inconsistent_order_ids":  [
+
+                                                                                                                 ]
+                                                                                  }
+                                                                 },
+                                                                 {
+                                                                     "name":  "processing_progress",
+                                                                     "passed":  true,
+                                                                     "summary":  "All affected transactions are fully processed.",
+                                                                     "evidence":  {
+                                                                                      "expected_orders":  10,
+                                                                                      "completed_orders":  10,
+                                                                                      "unresolved_order_ids":  [
+
+                                                                                                               ],
+                                                                                      "completion_rate":  100.0,
+                                                                                      "worker_enabled":  true
+                                                                                  }
+                                                                 },
+                                                                 {
+                                                                     "name":  "policy_compliance",
+                                                                     "passed":  true,
+                                                                     "summary":  "Committed recovery audit complies with policy.",
+                                                                     "evidence":  {
+                                                                                      "committed_recovery_actions":  3,
+                                                                                      "audited_recovery_actions":  3,
+                                                                                      "blocked_recovery_attempts":  0,
+                                                                                      "tool_steps":  11,
+                                                                                      "violations":  [
+
+                                                                                                     ]
+                                                                                  }
+                                                                 }
+                                                             ],
+                                                  "verification_attempts":  6,
+                                                  "elapsed_seconds":  2.656,
+                                                  "finalization_required":  true
+                                              },
+                                     "error_code":  null,
+                                     "message":  null
+                                 },
+                      "finished_at":  "2026-11-30T03:25:05.278930+00:00"
+                  },
+    "last_decision":  "",
+    "decision_count":  11,
+    "successful_tools":  11,
+    "failed_tools":  0,
+    "recovery_attempts":  3,
+    "successful_recoveries":  3,
+    "usage":  {
+                  "input_tokens":  55830,
+                  "output_tokens":  534,
+                  "thinking_tokens":  0,
+                  "total_tokens":  56364
+              },
+    "model":  "gemini-3.5-flash-lite",
+    "fallback_used":  false,
+    "provider_retries":  0,
+    "last_provider_retry":  null,
+    "fallback_event":  null,
+    "estimated_cost_usd":  null,
+    "cost_estimation_complete":  false,
+    "priced_decisions":  0,
+    "unpriced_decisions":  11,
+    "termination_reason":  "verified_success",
+    "verified_success":  true,
+    "last_event_id":  126,
+    "last_event_at":  "2026-11-30T03:25:05.301942+00:00"
+}
