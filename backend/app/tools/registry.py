@@ -10,6 +10,16 @@ from app.safety.policy import ALLOWED_RECOVERY_ACTIONS, PolicyViolation
 from app.tools.contracts import ToolCategory, ToolContext, ToolDefinition, ToolResult
 
 logger = logging.getLogger(__name__)
+ALLOWED_INSPECTION_TOOLS = frozenset(
+    {
+        "inspect_system",
+        "inspect_worker",
+        "inspect_queue",
+        "inspect_order",
+        "inspect_transaction",
+        "read_logs",
+    }
+)
 
 
 class ToolRegistry:
@@ -17,12 +27,24 @@ class ToolRegistry:
 
     def __init__(self) -> None:
         self._tools: dict[str, ToolDefinition] = {}
+        self._sealed = False
 
     def register(self, definition: ToolDefinition) -> None:
+        if self._sealed:
+            raise RuntimeError("Agent tool registry is sealed")
+
         if definition.name in self._tools:
             raise ValueError(f"Tool already registered: {definition.name}")
 
         self._tools[definition.name] = definition
+
+    def seal(self) -> None:
+        """Prevent runtime registration of additional tools."""
+        self._sealed = True
+
+    @property
+    def is_sealed(self) -> bool:
+        return self._sealed
 
     def get(self, name: str) -> ToolDefinition | None:
         return self._tools.get(name)
@@ -65,7 +87,10 @@ class ToolRegistry:
 
         # Only explicitly approved tool categories may execute.
         approved = (
-            definition.category == ToolCategory.INSPECTION
+            (
+                definition.category == ToolCategory.INSPECTION
+                and name in ALLOWED_INSPECTION_TOOLS
+            )
             or (
                 definition.category == ToolCategory.RECOVERY
                 and name in ALLOWED_RECOVERY_ACTIONS

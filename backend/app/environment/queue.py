@@ -12,6 +12,7 @@ from app.database.audit import append_event
 from app.database.models import Job, Order, utc_now
 from app.database.repositories import SystemStateRepository
 from app.database.session import transaction
+from app.safety.policy import MAX_JOB_ATTEMPTS
 
 
 @dataclass(frozen=True, slots=True)
@@ -42,7 +43,11 @@ async def claim_next_job() -> JobLease | None:
         statement = (
             select(Job)
             .join(Order, Order.id == Job.order_id)
-            .where(Job.status == "queued", Order.status == "pending")
+            .where(
+                Job.status == "queued",
+                Order.status == "pending",
+                Job.attempts < MAX_JOB_ATTEMPTS,
+            )
             .order_by(Job.created_at, Job.id)
             .limit(1)
         )

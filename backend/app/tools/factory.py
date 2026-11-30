@@ -11,5 +11,6 @@ def create_agent_registry() -> ToolRegistry:
     register_inspection_tools(registry)
     register_recovery_tools(registry)
     register_verification_tools(registry)
+    registry.seal()
 
     return registry

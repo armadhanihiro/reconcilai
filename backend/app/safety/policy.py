@@ -21,6 +21,7 @@ ALLOWED_RECOVERY_ACTIONS = frozenset(
 )
 
 MAX_JOB_ATTEMPTS = 3
+MAX_RECOVERY_BATCH_SIZE = 100
 
 
 class PolicyViolation(RuntimeError):
@@ -79,7 +80,24 @@ async def authorize_recovery(
             "RECOVERY_BUDGET_EXHAUSTED", "Maximum recovery action budget reached"
         )
 
-    affected_orders = set(incident.symptoms.get("affected_order_ids", []))
+    if run.step_count > settings.agent_max_steps:
+        raise PolicyViolation(
+            "STEP_BUDGET_EXHAUSTED", "Maximum tool execution budget exceeded"
+        )
+
+    scope = incident.symptoms.get("affected_order_ids")
+
+    if (
+        not isinstance(scope, list)
+        or not scope
+        or any(not isinstance(order_id, str) or not order_id for order_id in scope)
+        or len(set(scope)) != len(scope)
+    ):
+        raise PolicyViolation(
+            "INVALID_INCIDENT_SCOPE", "Incident recovery scope is invalid"
+        )
+
+    affected_orders = set(scope)
 
     if not affected_orders:
         raise PolicyViolation(
@@ -87,6 +105,15 @@ async def authorize_recovery(
         )
 
     if job_ids is not None:
+        if (
+            not job_ids
+            or len(job_ids) > MAX_RECOVERY_BATCH_SIZE
+            or len(set(job_ids)) != len(job_ids)
+        ):
+            raise PolicyViolation(
+                "INVALID_RECOVERY_BATCH", "Recovery batch violates safety limits"
+            )
+
         jobs = list(
             (await session.scalars(select(Job).where(Job.id.in_(job_ids)))).all()
         )

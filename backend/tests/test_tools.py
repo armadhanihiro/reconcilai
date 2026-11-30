@@ -90,7 +90,7 @@ async def test_valid_inspection_execution():
     registry = ToolRegistry()
     registry.register(
         ToolDefinition(
-            name="test_inspection",
+            name="inspect_system",
             description="Test read-only execution",
             category=ToolCategory.INSPECTION,
             arguments_model=EmptyArguments,
@@ -98,7 +98,7 @@ async def test_valid_inspection_execution():
         )
     )
 
-    result = await registry.execute("test_inspection", {}, CONTEXT)
+    result = await registry.execute("inspect_system", {}, CONTEXT)
     assert result.success is True
     assert result.data["executed"] is True
 
@@ -120,3 +120,21 @@ async def test_recovery_requires_policy():
     assert result.success is False
     assert result.error_code == "POLICY_REQUIRED"
     assert result.data == {}
+
+
+@pytest.mark.asyncio
+async def test_unapproved_inspection_rejected():
+    registry = ToolRegistry()
+    registry.register(
+        ToolDefinition(
+            name="test_inspection",
+            description="Unapproved inspection tool",
+            category=ToolCategory.INSPECTION,
+            arguments_model=EmptyArguments,
+            handler=dummy_handler,
+        )
+    )
+
+    result = await registry.execute("test_inspection", {}, CONTEXT)
+    assert result.success is False
+    assert result.error_code == "POLICY_REQUIRED"
