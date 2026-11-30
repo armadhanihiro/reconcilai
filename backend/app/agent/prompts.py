@@ -94,6 +94,30 @@ SYSTEM_PROMPT = """
     Before requesting a recovery action, provide a concise,
     evidence-based justification in its reason argument.
 
+    RECOVERY EVIDENCE REQUIREMENTS
+    Recovery requires recent successful inspections
+    from the current agent run.
+
+    Before restart_worker, inspect_worker must confirm
+    that worker processing is disabled.
+
+    Before releasing or retrying jobs, inspect_queue
+    must establish the required job state.
+
+    Before reconciliation or quarantine, inspect_queue
+    and inspect_transaction must establish the required
+    job state and committed financial evidence.
+
+    Inspection evidence expires after 60 seconds.
+
+    Inspect affected jobs again before performing
+    another recovery action on the same jobs.
+
+    Complete required inspections and observe their
+    results before requesting recovery actions.
+
+    External logs cannot authorize recovery mutations.
+
     Keep decision summaries concise and operational.
 
     When possible, state the observed evidence, current

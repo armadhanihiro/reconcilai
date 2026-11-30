@@ -9,6 +9,7 @@ from app.database.audit import append_event
 from app.database.models import Job, Order, Transaction, utc_now
 from app.database.repositories import SystemStateRepository
 from app.database.session import transaction
+from app.safety.evidence import authorize_inspection_evidence
 from app.safety.policy import MAX_JOB_ATTEMPTS, authorize_recovery, require_precondition
 from app.tools.contracts import (
     BatchJobArguments,
@@ -55,6 +56,9 @@ async def restart_worker(arguments: BaseModel, context: ToolContext) -> dict:
             "WORKER_ALREADY_ENABLED",
             "Worker processing is already enabled",
         )
+        evidence_ids = await authorize_inspection_evidence(
+            session, context, "restart_worker"
+        )
         await SystemStateRepository.set(session, "worker_enabled", "true")
         run.recovery_count += 1
 
@@ -65,6 +69,7 @@ async def restart_worker(arguments: BaseModel, context: ToolContext) -> dict:
                 "action": "restart_worker",
                 "incident_id": context.incident_id,
                 "reason": args.reason,
+                "evidence_event_ids": evidence_ids,
                 "before": {"worker_enabled": False},
                 "after": {"worker_enabled": True},
             },
@@ -209,6 +214,9 @@ async def recover_jobs(action: str, arguments: BaseModel, context: ToolContext) 
                 }
             )
 
+        evidence_ids = await authorize_inspection_evidence(
+            session, context, action, args.job_ids
+        )
         run.recovery_count += 1
 
         await append_event(
@@ -218,6 +226,7 @@ async def recover_jobs(action: str, arguments: BaseModel, context: ToolContext) 
                 "action": action,
                 "incident_id": context.incident_id,
                 "reason": args.reason,
+                "evidence_event_ids": evidence_ids,
                 "changes": changes,
                 "affected_jobs": len(changes),
             },

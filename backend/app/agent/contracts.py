@@ -1,5 +1,6 @@
 """Provider-independent contracts for autonomous agent decisions."""
 
+import json
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -48,3 +49,50 @@ class AgentProviderTimeout(AgentProviderError):
 
 class AgentProtocolError(AgentProviderError):
     """The model conversation protocol became invalid."""
+
+
+def validate_agent_decision(decision: object) -> None:
+    """Reject malformed provider responses before execution."""
+    if not isinstance(decision, AgentDecision):
+        raise AgentProtocolError("Invalid provider decision type")
+
+    if not isinstance(decision.text, str):
+        raise AgentProtocolError("Invalid decision text")
+
+    if decision.finish_reason is not None and not isinstance(
+        decision.finish_reason, str
+    ):
+        raise AgentProtocolError("Invalid finish reason")
+
+    if not isinstance(decision.usage, TokenUsage):
+        raise AgentProtocolError("Invalid token usage")
+
+    for count in (
+        decision.usage.input_tokens,
+        decision.usage.output_tokens,
+        decision.usage.thinking_tokens,
+        decision.usage.total_tokens,
+    ):
+        if type(count) is not int or count < 0:
+            raise AgentProtocolError("Invalid token count")
+
+    if not isinstance(decision.tool_calls, tuple):
+        raise AgentProtocolError("Invalid tool call collection")
+
+    for call in decision.tool_calls:
+        if not isinstance(call, AgentToolCall):
+            raise AgentProtocolError("Invalid tool call type")
+
+        if not isinstance(call.name, str) or not call.name.strip():
+            raise AgentProtocolError("Invalid tool name")
+
+        if call.call_id is not None and not isinstance(call.call_id, str):
+            raise AgentProtocolError("Invalid tool call identifier")
+
+        if not isinstance(call.arguments, dict):
+            raise AgentProtocolError("Invalid tool arguments")
+
+        try:
+            json.dumps(call.arguments, allow_nan=False)
+        except (TypeError, ValueError, OverflowError, RecursionError):
+            raise AgentProtocolError("Tool arguments are not valid JSON") from None

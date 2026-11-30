@@ -14,6 +14,7 @@ from app.scenarios.simulator import inject_incident
 from app.tools.contracts import RecoveryArguments, ToolContext
 from app.tools.recovery import restart_worker
 from app.verifier.engine import VerificationError, verify_run
+from tests.test_recovery import collect_inspection
 
 
 async def prepare_run(scenario=ScenarioType.DEAD_WORKER):
@@ -25,6 +26,7 @@ async def prepare_run(scenario=ScenarioType.DEAD_WORKER):
 
 
 async def recover_dead_worker(context):
+    await collect_inspection(context, "inspect_worker")
     await restart_worker(
         RecoveryArguments(reason="Restore disabled transaction processing."), context
     )

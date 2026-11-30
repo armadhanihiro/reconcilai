@@ -88,7 +88,7 @@ async def test_dead_worker_recovery_integration(isolated_database):
     assert run["recovery_count"] == 1
     assert run["step_count"] == 4
 
-    # Independent verification is not implemented yet.
+    # This test intentionally ends without requesting verification.
     assert run["status"] == "escalated"
     assert monitoring["verified_success"] is False
     assert monitoring["successful_recoveries"] == 1
@@ -256,31 +256,53 @@ async def execute_dynamic_recovery(scenario, recovery_action):
     provider.fallback_used = False
     provider.start.return_value = tool_decision("inspect_queue")
 
+    inspected_job_ids = []
+
+    def recovery_decision():
+        return tool_decision(
+            recovery_action,
+            {
+                "job_ids": inspected_job_ids,
+                "reason": ("Recover affected jobs using verified inspection evidence"),
+            },
+        )
+
     async def respond(results):
+        assert all(result.success for result in results)
         result = results[0]
 
         if result.tool == "inspect_queue":
-            assert result.success is True
+            jobs = result.data["jobs"]
+            inspected_job_ids[:] = sorted(extract_inspected_job_ids(result.data))
+            assert len(inspected_job_ids) == 10
 
-            job_ids = extract_inspected_job_ids(result.data)
-            assert len(job_ids) == 10
+            if recovery_action == "reconcile_jobs":
+                return AgentDecision(
+                    tool_calls=tuple(
+                        AgentToolCall(
+                            name="inspect_transaction",
+                            arguments={"order_id": job["order_id"]},
+                        )
+                        for job in jobs
+                    )
+                )
 
-            return tool_decision(
-                recovery_action,
-                {
-                    "job_ids": sorted(job_ids),
-                    "reason": (
-                        "Recover affected jobs identified through queue inspection"
-                    ),
-                },
-            )
+            return recovery_decision()
+
+        if result.tool == "inspect_transaction":
+            assert len(results) == 10
+
+            for observation in results:
+                assert observation.data["ledger_found"] is True
+                assert observation.data["amount_matches"] is True
+                assert observation.data["idempotency_key_matches"] is True
+
+            return recovery_decision()
 
         if result.tool == recovery_action:
-            assert result.success is True
             return tool_decision("inspect_system")
 
         if result.tool == "inspect_system":
-            assert result.success is True
             return terminal_decision()
 
         raise AssertionError(f"Unexpected tool result: {result.tool}")
@@ -368,6 +390,9 @@ async def test_compound_incident_recovery_integration(isolated_database):
             for job in jobs
             if job.status == "processing" and job.order_id in committed_order_ids
         )
+        reconcile_order_ids = sorted(
+            job.order_id for job in jobs if job.id in reconcile_ids
+        )
 
     assert len(stale_ids) == 3
     assert len(reconcile_ids) == 3
@@ -378,6 +403,14 @@ async def test_compound_incident_recovery_integration(isolated_database):
         tool_decision("inspect_worker"),
         tool_decision("inspect_queue"),
         tool_decision("read_logs", {"limit": 50}),
+        AgentDecision(
+            tool_calls=tuple(
+                AgentToolCall(
+                    name="inspect_transaction", arguments={"order_id": order_id}
+                )
+                for order_id in reconcile_order_ids
+            )
+        ),
         tool_decision(
             "release_stale_jobs",
             {
@@ -417,7 +450,7 @@ async def test_compound_incident_recovery_integration(isolated_database):
         completed = await manager.wait_for_run(run["id"], timeout=30)
         monitoring = await get_run_monitoring(run["id"])
         assert completed["recovery_count"] == 3
-        assert completed["step_count"] == 8
+        assert completed["step_count"] == 11
         assert monitoring["successful_recoveries"] == 3
         assert monitoring["failed_tools"] == 0
         assert monitoring["verified_success"] is False

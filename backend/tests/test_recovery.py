@@ -7,6 +7,7 @@ from datetime import datetime, timedelta, timezone
 import pytest
 from sqlalchemy import select
 
+from app.database.audit import record_event
 from app.database.models import AgentRun, Incident, Job, Order, Transaction
 from app.database.repositories import OrderRepository, SystemStateRepository
 from app.database.session import transaction
@@ -56,12 +57,43 @@ async def prepare_incident(scenario=ScenarioType.COMPOUND_INCIDENT):
         return context, groups
 
 
+async def collect_inspection(context, name, arguments=None):
+    registry = create_agent_registry()
+    result = await registry.execute(name, arguments or {}, context)
+    assert result.success is True
+
+    await record_event(
+        "agent_tool_completed",
+        {
+            "incident_id": context.incident_id,
+            "step": 1,
+            "tool": name,
+            "recovery": False,
+            "result": result.model_dump(mode="json"),
+        },
+        run_id=context.run_id,
+    )
+
+    return result.data
+
+
 async def execute(name, context, job_ids=None):
     registry = create_agent_registry()
     arguments = {"reason": REASON}
 
+    if name == "restart_worker":
+        await collect_inspection(context, "inspect_worker")
+
     if job_ids is not None:
         arguments["job_ids"] = job_ids
+        queue = await collect_inspection(context, "inspect_queue", {"limit": 100})
+
+        if name in {"reconcile_jobs", "quarantine_jobs"}:
+            for job in queue["jobs"]:
+                if job["job_id"] in job_ids:
+                    await collect_inspection(
+                        context, "inspect_transaction", {"order_id": job["order_id"]}
+                    )
 
     return await registry.execute(name, arguments, context)
 

@@ -18,6 +18,7 @@ from app.scenarios.simulator import inject_incident
 from app.tools.contracts import RecoveryArguments, ToolCategory, ToolContext
 from app.tools.factory import create_agent_registry
 from app.tools.recovery import restart_worker
+from tests.test_recovery import collect_inspection
 
 
 async def prepare_context():
@@ -28,6 +29,7 @@ async def prepare_context():
 
 
 async def enable_worker(context):
+    await collect_inspection(context, "inspect_worker")
     await restart_worker(
         RecoveryArguments(reason="Restore disabled transaction processing."), context
     )

@@ -18,6 +18,7 @@ from app.database.models import (
 from app.database.repositories import SystemStateRepository
 from app.database.session import read_snapshot
 from app.safety.policy import ALLOWED_RECOVERY_ACTIONS
+from app.verifier.audit_validation import validate_recovery_evidence
 from app.verifier.contracts import InvariantResult, VerificationReport
 
 
@@ -292,10 +293,17 @@ async def verify_in_session(session: AsyncSession, run_id: str) -> VerificationR
         event for event in events if event.event_type == "recovery_rejected"
     ]
     policy_violations = []
+    events_by_id = {event.id: event for event in events}
 
     for event in recovery_events:
         payload = event.payload
+
+        if not isinstance(payload, dict):
+            policy_violations.append(f"Malformed recovery payload at event {event.id}")
+            continue
+
         action = payload.get("action")
+        policy_violations.extend(validate_recovery_evidence(event, events_by_id))
 
         if action not in ALLOWED_RECOVERY_ACTIONS:
             policy_violations.append(f"Unauthorized action at event {event.id}")

@@ -26,6 +26,7 @@ from app.scenarios.simulator import inject_incident
 from app.tools.contracts import RecoveryArguments, ToolContext
 from app.tools.factory import create_agent_registry
 from app.tools.recovery import restart_worker
+from tests.test_recovery import collect_inspection
 
 
 async def prepare_context():
@@ -36,6 +37,7 @@ async def prepare_context():
 
 
 async def recover_orders(context):
+    await collect_inspection(context, "inspect_worker")
     await restart_worker(
         RecoveryArguments(reason="Restore disabled transaction processing."), context
     )
@@ -263,16 +265,28 @@ async def test_engine_to_atomic_verified_finalization(isolated_database):
     provider = AsyncMock()
 
     provider.start.return_value = AgentDecision(
-        tool_calls=(
-            AgentToolCall(
-                name="restart_worker",
-                arguments={"reason": "Restore disabled transaction processing."},
-            ),
-        ),
+        tool_calls=(AgentToolCall(name="inspect_worker", arguments={}),)
     )
 
     async def respond(results):
-        assert results[0].success
+        result = results[0]
+        assert result.success
+
+        if result.tool == "inspect_worker":
+            assert result.data["worker_enabled"] is False
+
+            return AgentDecision(
+                tool_calls=(
+                    AgentToolCall(
+                        name="restart_worker",
+                        arguments={
+                            "reason": ("Restore disabled transaction processing.")
+                        },
+                    ),
+                )
+            )
+
+        assert result.tool == "restart_worker"
 
         for _ in range(3):
             await worker.run_once()
@@ -292,7 +306,7 @@ async def test_engine_to_atomic_verified_finalization(isolated_database):
     outcome = await engine.run()
     assert outcome.reason == TerminationReason.VERIFICATION_PASSED
     assert not outcome.succeeded
-    assert outcome.stats.tool_calls == 2
+    assert outcome.stats.tool_calls == 3
     assert outcome.stats.recovery_attempts == 1
 
     run = await finalize_agent_run(context.run_id, outcome)

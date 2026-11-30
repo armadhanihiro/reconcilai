@@ -9,6 +9,7 @@ from app.agent.contracts import (
     AgentProtocolError,
     AgentProviderError,
     AgentProviderTimeout,
+    validate_agent_decision,
 )
 from app.agent.cost import estimate_generation_cost
 from app.agent.guard import ExecutionGuard
@@ -123,6 +124,15 @@ class AutonomousAgentEngine:
     def _validate_batch(self, decision: AgentDecision) -> None:
         """Reject oversized batches before any tool executes."""
         calls = decision.tool_calls
+        categories = {self._tool_categories.get(call.name) for call in calls}
+
+        if (
+            ToolCategory.INSPECTION in categories
+            and ToolCategory.RECOVERY in categories
+        ):
+            raise AgentProtocolError(
+                "Inspection and recovery require separate decision turns"
+            )
 
         if len(calls) > 1 and any(
             self._tool_categories.get(call.name) == ToolCategory.VERIFICATION
@@ -188,6 +198,7 @@ class AutonomousAgentEngine:
 
         while True:
             await self._checkpoint()
+            validate_agent_decision(decision)
             await self._record_decision(decision)
 
             if not decision.has_tool_calls:

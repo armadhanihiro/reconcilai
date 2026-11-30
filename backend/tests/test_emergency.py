@@ -12,6 +12,9 @@ from app.agent.manager import AgentRunManager
 from app.agent.repository import AgentRunConflictError
 from app.database.audit import get_events
 from app.environment.metrics import get_metrics
+from app.environment.orders import create_order
+from app.environment.processor import acknowledge_transaction, commit_transaction
+from app.environment.queue import claim_next_job
 from app.environment.worker import TransactionWorker
 from app.main import app
 from app.safety.emergency import EmergencyConflictError, EmergencyController
@@ -230,3 +233,57 @@ def test_agent_cannot_access_emergency_controls():
     assert "kill_switch" not in names
     assert "reset_kill_switch" not in names
     assert "emergency_stop" not in names
+
+
+@pytest.mark.asyncio
+async def test_emergency_between_commit_and_acknowledgement(emergency_environment):
+    env = emergency_environment
+    order = await create_order(amount_cents=2500)
+    lease = await claim_next_job()
+    assert lease is not None
+    assert lease.order_id == order["order_id"]
+
+    committed = await commit_transaction(lease)
+    assert committed is not None
+    assert committed.reused is False
+
+    before = await get_metrics()
+    assert before["ledger"]["committed_transactions"] == 1
+    assert before["orders"]["pending"] == 1
+    assert before["uncertain_transactions"] == 1
+
+    await env["controller"].activate(
+        "Emergency stop between commit and acknowledgement"
+    )
+
+    acknowledged = await acknowledge_transaction(lease)
+    assert acknowledged is False
+
+    after = await get_metrics()
+    assert after["kill_switch"] is True
+    assert after["ledger"] == before["ledger"]
+    assert after["orders"] == before["orders"]
+    assert after["jobs"] == before["jobs"]
+    assert after["duplicate_transactions"] == 0
+    assert after["uncertain_transactions"] == 1
+
+
+@pytest.mark.asyncio
+async def test_emergency_after_claim_prevents_commit(emergency_environment):
+    env = emergency_environment
+    await create_order(amount_cents=1500)
+
+    lease = await claim_next_job()
+    assert lease is not None
+
+    await env["controller"].activate("Emergency stop before transaction commit")
+
+    result = await commit_transaction(lease)
+    assert result is None
+
+    metrics = await get_metrics()
+    assert metrics["kill_switch"] is True
+    assert metrics["ledger"]["committed_transactions"] == 0
+    assert metrics["orders"]["pending"] == 1
+    assert metrics["jobs"]["processing"] == 1
+    assert metrics["duplicate_transactions"] == 0
