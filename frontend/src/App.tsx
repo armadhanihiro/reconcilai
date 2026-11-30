@@ -16,6 +16,8 @@ import { RunHistory } from './components/agent/RunHistory'
 import { LiveExecution } from './components/agent/LiveExecution'
 import { Panel } from './components/ui/Panel'
 import { StatusBadge } from './components/ui/StatusBadge'
+import { SafetyControls } from './components/safety/SafetyControls'
+import { SafetyAudit } from './components/safety/SafetyAudit'
 
 function App() {
   const {
@@ -152,19 +154,17 @@ function App() {
                     </div>
                   </Panel>
                 )}
-
-                <Panel
-                  title="Independent verification"
-                  subtitle="Business integrity verification"
-                  icon={ShieldCheck}
-                >
-                  <p className="text-xs text-muted">
-                    Detailed verification report integration pending.
-                  </p>
-                </Panel>
               </div>
 
               <div className="space-y-5">
+                <div className="z-10 xl:sticky xl:top-24">
+                  <SafetyControls
+                    safety={data.safety}
+                    connected={connected}
+                    onRefresh={refresh}
+                  />
+                </div>
+
                 <SystemHealth
                   data={data}
                   connected={connected}
@@ -175,6 +175,8 @@ function App() {
                   selectedRunId={displayedRunId}
                   onSelect={setSelectedRunId}
                 />
+
+                <SafetyAudit />
               </div>
             </div>
           </>

@@ -1,0 +1,8 @@
+﻿{
+    "kill_switch":  true,
+    "worker_enabled":  false,
+    "worker_running":  false,
+    "agent_running":  false,
+    "active_run_id":  null,
+    "manual_reset_required":  true
+}

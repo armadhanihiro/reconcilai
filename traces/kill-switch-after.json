@@ -1,0 +1,26 @@
+﻿{
+    "orders":  {
+                   "total":  10,
+                   "completed":  0,
+                   "pending":  10,
+                   "quarantined":  0,
+                   "total_amount_cents":  21250
+               },
+    "jobs":  {
+                 "queued":  4,
+                 "processing":  6,
+                 "failed":  0,
+                 "completed":  0,
+                 "quarantined":  0
+             },
+    "ledger":  {
+                   "committed_transactions":  3,
+                   "committed_amount_cents":  9000
+               },
+    "duplicate_transactions":  0,
+    "uncertain_transactions":  3,
+    "missing_jobs":  0,
+    "completion_rate":  0.0,
+    "worker_enabled":  false,
+    "kill_switch":  true
+}

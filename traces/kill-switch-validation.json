@@ -1,0 +1,10 @@
+﻿{
+    "BaselineSource":  "Reconstructed from persisted audit",
+    "OrdersPreserved":  true,
+    "LedgerCountPreserved":  true,
+    "LedgerAmountPreserved":  true,
+    "DuplicateTransactions":  0,
+    "PostStopMutations":  0,
+    "RunStatus":  "stopped",
+    "LatchToFinalizationMs":  49.792
+}

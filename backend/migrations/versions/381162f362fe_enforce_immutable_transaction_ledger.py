@@ -8,15 +8,15 @@ Create Date: 2026-11-29 20:00:32.787015
 
 # pylint: disable=no-member,invalid-name
 
-from typing import Sequence, Union
-from alembic import op
+from collections.abc import Sequence
 
+from alembic import op
 
 # revision identifiers, used by Alembic.
 revision: str = "381162f362fe"
-down_revision: Union[str, Sequence[str], None] = "04cb1293417b"
-branch_labels: Union[str, Sequence[str], None] = None
-depends_on: Union[str, Sequence[str], None] = None
+down_revision: str | Sequence[str] | None = "04cb1293417b"
+branch_labels: str | Sequence[str] | None = None
+depends_on: str | Sequence[str] | None = None
 
 
 def upgrade() -> None:

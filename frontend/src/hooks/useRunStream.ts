@@ -32,9 +32,10 @@ export function useRunStream(runId: string) {
 
     useEffect(() => {
         let disposed = false
-        let lastEventId = 0
         let completed = false
-        let refreshing = false
+        let lastEventId = 0
+        let inFlight: Promise<void> | null = null
+        let timer: ReturnType<typeof setInterval> | undefined
 
         const controller = new AbortController()
         const source = new EventSource(getRunStreamUrl(runId))
@@ -42,35 +43,71 @@ export function useRunStream(runId: string) {
         function update(updater: (previous: StreamState) => StreamState) {
             if (disposed) return
 
-            setState((previous) => updater(previous.runId === runId ? previous : initialState(runId)),)
+            setState((previous) => updater(previous.runId === runId ? previous : initialState(runId)))
         }
 
-        async function refreshMonitoring() {
-            if (disposed || refreshing) return
-
-            refreshing = true
-
-            try {
-                const monitoring = await api.monitoring(runId, controller.signal)
-
-                update((previous) => ({
-                    ...previous,
-                    monitoring,
-                    error: null,
-                }))
-            } catch (err) {
-                if (disposed) return
-
-                update((previous) => ({
-                    ...previous,
-                    error: err instanceof Error ? err.message : 'Monitoring refresh failed',
-                }))
-            } finally {
-                refreshing = false
+        function stopPolling() {
+            if (timer !== undefined) {
+                clearInterval(timer)
+                timer = undefined
             }
         }
 
+        function refreshMonitoring(): Promise<void> {
+            if (disposed) return Promise.resolve()
+            if (inFlight) return inFlight
+
+            inFlight = (async () => {
+                try {
+                    const monitoring = await api.monitoring(runId, controller.signal)
+
+                    update((previous) => ({
+                        ...previous,
+                        monitoring,
+                        error: previous.status === 'error' ? previous.error : null,
+                    }))
+                } catch (err) {
+                    if (disposed) return
+
+                    update((previous) => ({
+                        ...previous,
+                        error: err instanceof Error ? err.message : 'Monitoring refresh failed',
+                    }))
+                } finally {
+                    inFlight = null
+                }
+            })()
+
+            return inFlight
+        }
+
+        async function finalizeMonitoring() {
+            stopPolling()
+
+            if (inFlight) {
+                await inFlight
+            }
+
+            if (!disposed) {
+                await refreshMonitoring()
+            }
+        }
+
+        function failStream(message: string) {
+            completed = true
+            source.close()
+            stopPolling()
+
+            update((previous) => ({
+                ...previous,
+                status: 'error',
+                error: message,
+            }))
+        }
+
         source.onopen = () => {
+            if (disposed || completed) return
+
             update((previous) => ({
                 ...previous,
                 status: 'connected',
@@ -79,13 +116,16 @@ export function useRunStream(runId: string) {
         }
 
         source.addEventListener('audit', (message) => {
+            if (disposed || completed) return
+
             try {
                 const event = JSON.parse(message.data) as AuditEvent
 
                 if (
                     event.run_id !== runId || !Number.isSafeInteger(event.id) ||
-                    typeof event.event_type !== 'string' || typeof event.timestamp !== 'string' ||
-                    !event.payload || typeof event.payload !== 'object'
+                    event.id <= 0 || typeof event.event_type !== 'string' ||
+                    typeof event.timestamp !== 'string' || !event.payload ||
+                    typeof event.payload !== 'object' || Array.isArray(event.payload)
                 ) {
                     throw new Error('Invalid audit event')
                 }
@@ -94,23 +134,25 @@ export function useRunStream(runId: string) {
 
                 lastEventId = event.id
 
-                update((previous) => ({
-                    ...previous,
-                    events: [...previous.events, event],
-                    status: 'connected',
-                }))
-            } catch {
-                source.close()
+                update((previous) => {
+                    if (previous.events.some((existing) => existing.id === event.id)) {
+                        return previous
+                    }
 
-                update((previous) => ({
-                    ...previous,
-                    status: 'error',
-                    error: 'Invalid audit stream payload',
-                }))
+                    return {
+                        ...previous,
+                        events: [...previous.events, event].sort((a, b) => a.id - b.id),
+                        status: 'connected',
+                    }
+                })
+            } catch {
+                failStream('Invalid audit stream payload')
             }
         })
 
         source.addEventListener('complete', () => {
+            if (disposed || completed) return
+
             completed = true
             source.close()
 
@@ -119,39 +161,40 @@ export function useRunStream(runId: string) {
                 status: 'complete',
             }))
 
-            void refreshMonitoring()
+            void finalizeMonitoring()
         })
 
         source.addEventListener('stream_error', () => {
-            source.close()
-
-            update((previous) => ({
-                ...previous,
-                status: 'error',
-                error: 'Backend terminated the audit stream',
-            }))
+            failStream('Backend terminated the audit stream')
         })
 
         source.onerror = () => {
             if (disposed || completed) return
 
+            if (source.readyState === EventSource.CLOSED) {
+                failStream('Audit stream connection closed')
+                return
+            }
+
             update((previous) => ({
                 ...previous,
-                status:
-                source.readyState === EventSource.CLOSED ? 'error' : 'reconnecting',
+                status: 'reconnecting',
             }))
         }
 
         void refreshMonitoring()
-        const timer = setInterval(() => {
-            void refreshMonitoring()
+
+        timer = setInterval(() => {
+            if (!completed) {
+                void refreshMonitoring()
+            }
         }, 1000)
 
         return () => {
             disposed = true
             controller.abort()
             source.close()
-            clearInterval(timer)
+            stopPolling()
         }
     }, [runId])
 

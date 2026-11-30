@@ -1,5 +1,4 @@
 import asyncio
-
 from logging.config import fileConfig
 
 from alembic import context
@@ -7,9 +6,8 @@ from sqlalchemy import pool
 from sqlalchemy.ext.asyncio import async_engine_from_config
 
 from app.config import DATA_DIR, settings
-from app.database.base import Base
 from app.database import models  # noqa: F401
-
+from app.database.base import Base
 
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 config = context.config
@@ -19,6 +17,7 @@ if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
 target_metadata = Base.metadata
+
 
 def run_migrations_offline():
     context.configure(
@@ -33,6 +32,7 @@ def run_migrations_offline():
     with context.begin_transaction():
         context.run_migrations()
 
+
 def do_run_migrations(connection):
     context.configure(
         connection=connection,
@@ -43,6 +43,7 @@ def do_run_migrations(connection):
 
     with context.begin_transaction():
         context.run_migrations()
+
 
 async def run_async_migrations():
     connectable = async_engine_from_config(
@@ -57,8 +58,10 @@ async def run_async_migrations():
     finally:
         await connectable.dispose()
 
+
 def run_migrations_online():
     asyncio.run(run_async_migrations())
+
 
 if context.is_offline_mode():
     run_migrations_offline()

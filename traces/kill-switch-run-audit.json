@@ -1,0 +1,95 @@
+﻿{
+    "value":  [
+                  {
+                      "id":  29,
+                      "run_id":  "9af7fe63-e5e4-4cef-aa0e-eb78cf4b0f02",
+                      "event_type":  "agent_run_created",
+                      "payload":  {
+                                      "incident_id":  "155a74ba-9a3b-4e45-a040-b9dd815cf072",
+                                      "run_id":  "9af7fe63-e5e4-4cef-aa0e-eb78cf4b0f02",
+                                      "incident_status":  "investigating",
+                                      "run_status":  "running"
+                                  },
+                      "timestamp":  "2026-11-30T15:41:18.630668+00:00"
+                  },
+                  {
+                      "id":  30,
+                      "run_id":  "9af7fe63-e5e4-4cef-aa0e-eb78cf4b0f02",
+                      "event_type":  "agent_execution_started",
+                      "payload":  {
+                                      "incident_id":  "155a74ba-9a3b-4e45-a040-b9dd815cf072",
+                                      "limits":  {
+                                                     "max_steps":  20,
+                                                     "max_recovery_actions":  5,
+                                                     "timeout_seconds":  120
+                                                 }
+                                  },
+                      "timestamp":  "2026-11-30T15:41:19.563997+00:00"
+                  },
+                  {
+                      "id":  33,
+                      "run_id":  "9af7fe63-e5e4-4cef-aa0e-eb78cf4b0f02",
+                      "event_type":  "agent_execution_finished",
+                      "payload":  {
+                                      "incident_id":  "155a74ba-9a3b-4e45-a040-b9dd815cf072",
+                                      "reason":  "cancelled",
+                                      "message":  "Agent operation cancelled",
+                                      "stats":  {
+                                                    "decisions":  0,
+                                                    "tool_calls":  0,
+                                                    "successful_tools":  0,
+                                                    "failed_tools":  0,
+                                                    "recovery_attempts":  0,
+                                                    "successful_recoveries":  0,
+                                                    "input_tokens":  0,
+                                                    "output_tokens":  0,
+                                                    "thinking_tokens":  0,
+                                                    "total_tokens":  0
+                                                },
+                                      "elapsed_seconds":  1.453,
+                                      "verified_success":  false
+                                  },
+                      "timestamp":  "2026-11-30T15:41:21.010279+00:00"
+                  },
+                  {
+                      "id":  34,
+                      "run_id":  "9af7fe63-e5e4-4cef-aa0e-eb78cf4b0f02",
+                      "event_type":  "emergency_stop_dispatched",
+                      "payload":  {
+                                      "interrupted_run_id":  "9af7fe63-e5e4-4cef-aa0e-eb78cf4b0f02",
+                                      "worker_running":  false,
+                                      "agent_running":  true
+                                  },
+                      "timestamp":  "2026-11-30T15:41:21.019807+00:00"
+                  },
+                  {
+                      "id":  35,
+                      "run_id":  "9af7fe63-e5e4-4cef-aa0e-eb78cf4b0f02",
+                      "event_type":  "agent_run_finalized",
+                      "payload":  {
+                                      "incident_id":  "155a74ba-9a3b-4e45-a040-b9dd815cf072",
+                                      "run_status":  "stopped",
+                                      "incident_status":  "aborted",
+                                      "termination_reason":  "kill_switch",
+                                      "message":  "Emergency stop prevents successful finalization.",
+                                      "stats":  {
+                                                    "decisions":  0,
+                                                    "tool_calls":  0,
+                                                    "successful_tools":  0,
+                                                    "failed_tools":  0,
+                                                    "recovery_attempts":  0,
+                                                    "successful_recoveries":  0,
+                                                    "input_tokens":  0,
+                                                    "output_tokens":  0,
+                                                    "thinking_tokens":  0,
+                                                    "total_tokens":  0
+                                                },
+                                      "elapsed_seconds":  1.484,
+                                      "committed_recovery_actions":  0,
+                                      "verified_success":  false
+                                  },
+                      "timestamp":  "2026-11-30T15:41:21.035695+00:00"
+                  }
+              ],
+    "Count":  5
+}
